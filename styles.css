@@ -128,3 +128,9 @@ svg.tableau-def{width:100%;height:auto;margin-top:12px}
 .tableau-def .manette{fill:#2a9d5c;transition:transform .3s}
 .tableau-def .saute .manette{fill:#d64545;transform:translateY(6px)}
 .tableau-def .saute .mod{stroke:#d64545;stroke-width:4}
+svg.automaintien{width:100%;height:auto;background:light-dark(#fbfaf6,#111a2e);border:1px solid var(--ligne);border-radius:12px;color:var(--ink)}
+.automaintien .t{font-size:15px;font-weight:700;fill:var(--ink)}
+.automaintien .p{font-size:12px;fill:var(--doux)}
+.automaintien .pale{stroke:var(--ink)}
+#am-marche,#am-arret{touch-action:none;user-select:none;-webkit-user-select:none}
+.automaintien path{fill:none}

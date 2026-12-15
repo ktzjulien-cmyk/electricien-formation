@@ -1,0 +1,114 @@
+{
+ "id": "I5",
+ "titre": "Inversion du sens de marche",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Deux contacteurs"
+  },
+  {
+   "type": "texte",
+   "texte": "Pour faire tourner un moteur dans les deux sens, on utilise deux contacteurs : KM1 pour l'avant, KM2 pour l'arrière. KM2 permute deux phases."
+  },
+  {
+   "type": "titre",
+   "texte": "Le danger : les deux en même temps"
+  },
+  {
+   "type": "texte",
+   "texte": "Si KM1 et KM2 collent ensemble, deux phases se retrouvent en court-circuit. On empêche ça de deux façons, souvent les deux à la fois."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Verrouillage électrique : un contact NF de KM2 est en série avec la bobine de KM1, et un NF de KM1 en série avec la bobine de KM2.",
+    "Verrouillage mécanique : une pièce entre les deux contacteurs empêche physiquement qu'ils se ferment ensemble.",
+    "On passe souvent par l'arrêt avant d'inverser, pour ne pas fatiguer le moteur."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Vrai rôle de chaque élément",
+   "paires": [
+    {
+     "g": "KM2",
+     "d": "Permute deux phases pour l'arrière"
+    },
+    {
+     "g": "Contact NF de KM2 en série avec KM1",
+     "d": "Verrouillage électrique"
+    },
+    {
+     "g": "Pièce entre les deux contacteurs",
+     "d": "Verrouillage mécanique"
+    },
+    {
+     "g": "Fermer KM1 et KM2 ensemble",
+     "d": "Court-circuit entre deux phases"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Teste toujours les verrouillages à vide, sans moteur et puissance coupée : appuie sur avant puis arrière et vérifie qu'un seul contacteur colle."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Combien de phases KM2 permute-t-il ?",
+   "choix": [
+    "Une",
+    "Deux",
+    "Trois",
+    "Aucune"
+   ],
+   "bonne": 1,
+   "explication": "Permuter deux phases inverse le sens."
+  },
+  {
+   "question": "Que se passe-t-il si KM1 et KM2 se ferment ensemble ?",
+   "choix": [
+    "Le moteur s'arrête doucement",
+    "Court-circuit entre deux phases",
+    "Le moteur tourne plus vite",
+    "Rien"
+   ],
+   "bonne": 1,
+   "explication": "C'est pour ça qu'on verrouille."
+  },
+  {
+   "question": "Comment fait-on le verrouillage électrique ?",
+   "choix": [
+    "Contacts NO en parallèle",
+    "Contact NF de l'autre contacteur en série avec chaque bobine",
+    "Avec un fusible",
+    "Avec le relais thermique"
+   ],
+   "bonne": 1,
+   "explication": "Chaque contacteur collé ouvre la commande de l'autre."
+  },
+  {
+   "question": "Le verrouillage mécanique…",
+   "choix": [
+    "remplace le relais thermique",
+    "empêche physiquement la fermeture simultanée",
+    "inverse les phases",
+    "n'existe pas"
+   ],
+   "bonne": 1,
+   "explication": "Une pièce mécanique bloque le second contacteur."
+  },
+  {
+   "question": "Pourquoi passer par l'arrêt avant d'inverser ?",
+   "choix": [
+    "Pour la beauté",
+    "Pour limiter les à-coups sur le moteur",
+    "C'est interdit",
+    "Pour réarmer le thermique"
+   ],
+   "bonne": 1,
+   "explication": "L'inversion en marche provoque un très fort courant et des contraintes mécaniques."
+  }
+ ]
+}

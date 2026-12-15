@@ -1,0 +1,119 @@
+{
+ "id": "I6",
+ "titre": "Étoile-triangle et variateur",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Le problème du démarrage direct"
+  },
+  {
+   "type": "texte",
+   "texte": "Au démarrage, un moteur asynchrone tire 5 à 8 fois son courant nominal. Sur un gros moteur, ça fait chuter la tension et déclencher les protections. On limite donc ce courant."
+  },
+  {
+   "type": "titre",
+   "texte": "Le démarrage étoile-triangle"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "On démarre en étoile : chaque enroulement reçoit moins de tension, le courant est divisé par 3.",
+    "Après quelques secondes (temporisation), on passe en triangle pour retrouver toute la puissance.",
+    "Condition : le moteur doit pouvoir fonctionner en triangle sur le réseau, donc plaque 400/690 V sur un réseau 400 V.",
+    "Il faut 3 contacteurs : ligne, étoile, triangle."
+   ]
+  },
+  {
+   "type": "titre",
+   "texte": "Le variateur de fréquence"
+  },
+  {
+   "type": "texte",
+   "texte": "Il fabrique une tension dont il fait varier la fréquence : le moteur démarre en douceur et on règle sa vitesse. C'est aujourd'hui la solution la plus courante, et elle fait économiser de l'énergie sur les pompes et ventilateurs."
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Quel démarrage choisir ?",
+   "paires": [
+    {
+     "g": "Petit moteur de 1 kW",
+     "d": "Démarrage direct"
+    },
+    {
+     "g": "Pompe dont on veut régler le débit",
+     "d": "Variateur de fréquence"
+    },
+    {
+     "g": "Gros moteur 400/690 V sans réglage de vitesse",
+     "d": "Étoile-triangle"
+    },
+    {
+     "g": "Démarrage très doux d'un tapis roulant",
+     "d": "Variateur ou démarreur progressif"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Un variateur se paramètre avec les valeurs de la plaque du moteur (tension, courant, fréquence, vitesse) : prends-la en photo avant de commencer."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Combien de fois le courant nominal en démarrage direct ?",
+   "choix": [
+    "1 à 2",
+    "5 à 8",
+    "20",
+    "100"
+   ],
+   "bonne": 1,
+   "explication": "Environ 5 à 8 fois In."
+  },
+  {
+   "question": "Par combien l'étoile-triangle divise-t-il le courant de démarrage ?",
+   "choix": [
+    "2",
+    "3",
+    "√3",
+    "10"
+   ],
+   "bonne": 1,
+   "explication": "Le courant de démarrage est divisé par 3."
+  },
+  {
+   "question": "Quelle plaque permet l'étoile-triangle sur un réseau 400 V ?",
+   "choix": [
+    "230/400 V",
+    "400/690 V",
+    "Toutes",
+    "Aucune"
+   ],
+   "bonne": 1,
+   "explication": "Le moteur doit fonctionner en triangle sous 400 V."
+  },
+  {
+   "question": "Que fait varier un variateur pour changer la vitesse ?",
+   "choix": [
+    "Le courant",
+    "La fréquence",
+    "La terre",
+    "Le couplage"
+   ],
+   "bonne": 1,
+   "explication": "La vitesse du champ tournant dépend de la fréquence."
+  },
+  {
+   "question": "Combien de contacteurs pour un étoile-triangle ?",
+   "choix": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "bonne": 2,
+   "explication": "Ligne, étoile et triangle."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "I8",
+ "titre": "Initiation aux automates",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Le cerveau de la machine"
+  },
+  {
+   "type": "texte",
+   "texte": "Un automate programmable industriel (API) remplace des dizaines de relais. Il lit ses entrées (boutons, capteurs), exécute son programme, puis commande ses sorties (contacteurs, voyants, vérins)."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Le cycle se répète en permanence, en quelques millisecondes : lecture des entrées, traitement du programme, écriture des sorties.",
+    "Entrées : souvent notées I (I0.0, I0.1…) ou %I.",
+    "Sorties : notées Q (Q0.0…) ou %Q."
+   ]
+  },
+  {
+   "type": "titre",
+   "texte": "Le langage à contacts (Ladder)"
+  },
+  {
+   "type": "texte",
+   "texte": "Il ressemble à un schéma électrique tourné d'un quart de tour : une barre à gauche, une à droite, et des lignes avec des contacts et des bobines."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "-| |- contact ouvert : passant quand l'entrée est à 1.",
+    "-|/|- contact fermé : passant quand l'entrée est à 0.",
+    "-( )- bobine : met la sortie à 1 quand la ligne est passante.",
+    "L'auto-maintien s'écrit comme en câblé : un contact de la sortie en parallèle sur le bouton Marche."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Traduis du câblé vers le Ladder",
+   "paires": [
+    {
+     "g": "Bouton Marche NO",
+     "d": "-| |- contact ouvert"
+    },
+    {
+     "g": "Bouton Arrêt NF câblé sur l'entrée",
+     "d": "-| |- (l'entrée est à 1 au repos)"
+    },
+    {
+     "g": "Bobine de contacteur",
+     "d": "-( )- sortie"
+    },
+    {
+     "g": "Contact d'auto-maintien",
+     "d": "Contact de la sortie en parallèle sur Marche"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Un bouton d'arrêt NF câblé sur l'automate donne une entrée à 1 au repos. Dans le programme, on le teste donc avec un contact ouvert -| |- : la ligne coupe quand on appuie."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Dans quel ordre l'automate travaille-t-il ?",
+   "choix": [
+    "Sorties, programme, entrées",
+    "Entrées, programme, sorties",
+    "Programme, entrées, sorties",
+    "Au hasard"
+   ],
+   "bonne": 1,
+   "explication": "Lecture des entrées, traitement, écriture des sorties."
+  },
+  {
+   "question": "Que représente -( )- en Ladder ?",
+   "choix": [
+    "Un contact ouvert",
+    "Un contact fermé",
+    "Une bobine / sortie",
+    "Une temporisation"
+   ],
+   "bonne": 2,
+   "explication": "C'est une bobine, elle commande une sortie."
+  },
+  {
+   "question": "Un capteur se branche sur…",
+   "choix": [
+    "une sortie",
+    "une entrée",
+    "l'alimentation",
+    "la terre"
+   ],
+   "bonne": 1,
+   "explication": "Les capteurs et boutons sont des entrées."
+  },
+  {
+   "question": "Un contact -|/|- est passant quand…",
+   "choix": [
+    "l'entrée est à 1",
+    "l'entrée est à 0",
+    "toujours",
+    "jamais"
+   ],
+   "bonne": 1,
+   "explication": "Contact fermé : passant au repos (entrée à 0)."
+  },
+  {
+   "question": "Que veut dire API ?",
+   "choix": [
+    "Appareil de protection individuelle",
+    "Automate programmable industriel",
+    "Alimentation pour interrupteur",
+    "Armoire principale industrielle"
+   ],
+   "bonne": 1,
+   "explication": "API = automate programmable industriel."
+  }
+ ]
+}

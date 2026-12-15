@@ -38,16 +38,16 @@
       "sousTitre": "Du moteur à l'automate",
       "couleur": "#e0531f",
       "chapitres": [
-        { "id": "I1", "titre": "Distribution en atelier", "objectif": "Lire une distribution triphasée, régimes TT, TN, IT" },
-        { "id": "I2", "titre": "Le moteur asynchrone triphasé", "objectif": "Lire une plaque, coupler en étoile ou triangle" },
-        { "id": "I3", "titre": "Contacteur, relais thermique, disjoncteur-moteur", "objectif": "Choisir et régler la protection d'un moteur" },
-        { "id": "I4", "titre": "Marche-arrêt avec auto-maintien", "objectif": "Câbler puissance et commande" },
-        { "id": "I5", "titre": "Inversion du sens de marche", "objectif": "Câbler deux contacteurs avec verrouillage" },
-        { "id": "I6", "titre": "Étoile-triangle et variateur", "objectif": "Limiter le courant de démarrage" },
-        { "id": "I7", "titre": "Capteurs et détecteurs", "objectif": "Distinguer fin de course, inductif, photoélectrique" },
-        { "id": "I8", "titre": "Initiation aux automates", "objectif": "Lire un programme en langage à contacts" },
-        { "id": "I9", "titre": "L'armoire électrique", "objectif": "Organiser, repérer et câbler une armoire" },
-        { "id": "I10", "titre": "Maintenance et dépannage industriel", "objectif": "Suivre une méthode de diagnostic, consigner" }
+        { "id": "I1", "titre": "Distribution en atelier", "objectif": "Lire une distribution triphasée, régimes TT, TN, IT", "dispo": true },
+        { "id": "I2", "titre": "Le moteur asynchrone triphasé", "objectif": "Lire une plaque, coupler en étoile ou triangle", "dispo": true },
+        { "id": "I3", "titre": "Contacteur, relais thermique, disjoncteur-moteur", "objectif": "Choisir et régler la protection d'un moteur", "dispo": true },
+        { "id": "I4", "titre": "Marche-arrêt avec auto-maintien", "objectif": "Câbler puissance et commande", "dispo": true },
+        { "id": "I5", "titre": "Inversion du sens de marche", "objectif": "Câbler deux contacteurs avec verrouillage", "dispo": true },
+        { "id": "I6", "titre": "Étoile-triangle et variateur", "objectif": "Limiter le courant de démarrage", "dispo": true },
+        { "id": "I7", "titre": "Capteurs et détecteurs", "objectif": "Distinguer fin de course, inductif, photoélectrique", "dispo": true },
+        { "id": "I8", "titre": "Initiation aux automates", "objectif": "Lire un programme en langage à contacts", "dispo": true },
+        { "id": "I9", "titre": "L'armoire électrique", "objectif": "Organiser, repérer et câbler une armoire", "dispo": true },
+        { "id": "I10", "titre": "Maintenance et dépannage industriel", "objectif": "Suivre une méthode de diagnostic, consigner", "dispo": true }
       ]
     },
     {
@@ -56,8 +56,8 @@
       "sousTitre": "Photovoltaïque et recharge",
       "couleur": "#2a9d5c",
       "chapitres": [
-        { "id": "E1", "titre": "Photovoltaïque en autoconsommation", "objectif": "Panneaux, onduleur, protections AC et DC" },
-        { "id": "E2", "titre": "Bornes de recharge (IRVE)", "objectif": "Choisir puissance, protection et câble d'une borne" }
+        { "id": "E1", "titre": "Photovoltaïque en autoconsommation", "objectif": "Panneaux, onduleur, protections AC et DC", "dispo": true },
+        { "id": "E2", "titre": "Bornes de recharge (IRVE)", "objectif": "Choisir puissance, protection et câble d'une borne", "dispo": true }
       ]
     }
   ]

@@ -1,0 +1,124 @@
+{
+ "id": "I10",
+ "titre": "Maintenance et dépannage industriel",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Les types de maintenance"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Préventive systématique : on intervient à intervalles fixes (resserrage des bornes tous les ans, remplacement de pièces d'usure).",
+    "Préventive conditionnelle : on intervient quand une mesure dépasse un seuil (température, vibration, courant).",
+    "Corrective : on intervient après la panne. Palliative si on dépanne provisoirement, curative si on répare définitivement."
+   ]
+  },
+  {
+   "type": "titre",
+   "texte": "Intervenir en sécurité sur une machine"
+  },
+  {
+   "type": "texte",
+   "texte": "Avant toute intervention, la machine est consignée : énergie électrique, mais aussi pneumatique, hydraulique et mécanique (pièces qui peuvent tomber ou ressorts tendus). Chaque intervenant pose son propre cadenas."
+  },
+  {
+   "type": "titre",
+   "texte": "La méthode de diagnostic"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Recueillir les informations : opérateur, voyants, messages de l'automate.",
+    "Observer le cycle et repérer l'étape où ça bloque.",
+    "Suivre le schéma de la sortie concernée vers ses entrées.",
+    "Mesurer, remplacer, puis tester en présence de l'opérateur.",
+    "Noter l'intervention dans le cahier ou la GMAO."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Quel type de maintenance ?",
+   "paires": [
+    {
+     "g": "Resserrer toutes les bornes chaque année",
+     "d": "Préventive systématique"
+    },
+    {
+     "g": "Changer un roulement quand la vibration dépasse le seuil",
+     "d": "Préventive conditionnelle"
+    },
+    {
+     "g": "Shunter un capteur défectueux pour finir la journée",
+     "d": "Corrective palliative"
+    },
+    {
+     "g": "Remplacer le capteur défectueux",
+     "d": "Corrective curative"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Ne laisse jamais un shunt provisoire sans le signaler par écrit : c'est une sécurité en moins pour la personne suivante."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Changer une pièce quand une mesure dépasse un seuil, c'est…",
+   "choix": [
+    "préventif systématique",
+    "préventif conditionnel",
+    "correctif curatif",
+    "correctif palliatif"
+   ],
+   "bonne": 1,
+   "explication": "L'intervention dépend d'une condition mesurée."
+  },
+  {
+   "question": "Quelles énergies faut-il consigner sur une machine ?",
+   "choix": [
+    "Seulement l'électricité",
+    "Toutes : électrique, pneumatique, hydraulique, mécanique",
+    "Seulement l'air comprimé",
+    "Aucune si on fait vite"
+   ],
+   "bonne": 1,
+   "explication": "Toute énergie dangereuse doit être maîtrisée."
+  },
+  {
+   "question": "Combien de cadenas quand trois personnes interviennent ?",
+   "choix": [
+    "Un seul",
+    "Trois, un par personne",
+    "Deux",
+    "Aucun"
+   ],
+   "bonne": 1,
+   "explication": "Chaque intervenant pose son propre cadenas."
+  },
+  {
+   "question": "Un dépannage provisoire s'appelle…",
+   "choix": [
+    "curatif",
+    "palliatif",
+    "systématique",
+    "conditionnel"
+   ],
+   "bonne": 1,
+   "explication": "Le palliatif remet en service provisoirement."
+  },
+  {
+   "question": "Où note-t-on une intervention ?",
+   "choix": [
+    "Nulle part",
+    "Dans le cahier de maintenance ou la GMAO",
+    "Sur la porte",
+    "Sur le schéma"
+   ],
+   "bonne": 1,
+   "explication": "L'historique aide les dépannages suivants."
+  }
+ ]
+}

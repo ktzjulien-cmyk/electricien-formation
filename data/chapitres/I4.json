@@ -1,0 +1,88 @@
+{
+ "id": "I4",
+ "titre": "Marche-arrêt avec auto-maintien",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Deux circuits"
+  },
+  {
+   "type": "texte",
+   "texte": "Un départ moteur se dessine toujours en deux parties. Le circuit de puissance amène le 400 V au moteur à travers les contacts du contacteur. Le circuit de commande, souvent en 230 V ou 24 V, alimente la bobine du contacteur à travers les boutons."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Arrêt (S1) : bouton à contact NF, en série. On l'appuie, il ouvre.",
+    "Marche (S2) : bouton à contact NO. On l'appuie, il ferme.",
+    "Auto-maintien : le contact 13-14 de KM1 est câblé en parallèle sur S2. Quand KM1 est collé, il prend le relais du bouton.",
+    "Le contact 95-96 du relais thermique est en série tout en haut : en surcharge, il coupe tout."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "automaintien"
+  },
+  {
+   "type": "astuce",
+   "texte": "L'arrêt est toujours un contact NF : si un fil se coupe, la machine s'arrête d'elle-même. C'est une règle de sécurité."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Comment est câblé le contact d'auto-maintien ?",
+   "choix": [
+    "En série avec Arrêt",
+    "En parallèle sur Marche",
+    "Sur la bobine",
+    "Sur le moteur"
+   ],
+   "bonne": 1,
+   "explication": "Il est en parallèle sur le bouton Marche."
+  },
+  {
+   "question": "Pourquoi le bouton Arrêt est-il un contact NF ?",
+   "choix": [
+    "C'est moins cher",
+    "Un fil coupé arrête la machine",
+    "Pour l'auto-maintien",
+    "Pour le relais thermique"
+   ],
+   "bonne": 1,
+   "explication": "Sécurité positive : une coupure de fil provoque l'arrêt."
+  },
+  {
+   "question": "Sans auto-maintien, que se passe-t-il quand on relâche Marche ?",
+   "choix": [
+    "Le moteur continue",
+    "Le moteur s'arrête",
+    "Le relais thermique déclenche",
+    "Rien"
+   ],
+   "bonne": 1,
+   "explication": "La bobine n'est plus alimentée."
+  },
+  {
+   "question": "Que fait le relais thermique en surcharge ?",
+   "choix": [
+    "Il coupe la puissance directement",
+    "Il ouvre 95-96 et coupe la commande",
+    "Il ralentit le moteur",
+    "Il inverse le sens"
+   ],
+   "bonne": 1,
+   "explication": "Son contact 95-96 coupe la bobine, KM1 retombe."
+  },
+  {
+   "question": "Quel contact de KM1 sert à l'auto-maintien ?",
+   "choix": [
+    "1-2",
+    "13-14",
+    "A1-A2",
+    "95-96"
+   ],
+   "bonne": 1,
+   "explication": "13-14 est un contact auxiliaire NO."
+  }
+ ]
+}

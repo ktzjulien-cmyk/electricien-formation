@@ -399,3 +399,75 @@ window.ACTIVITES.defauts = el => {
     ret.innerHTML = `<b>${d.txt}</b><br>${d.pourquoi}`;
   });
 };
+
+// ---------------------------------------------------------------------------
+// Marche-arrêt avec auto-maintien : on appuie sur les boutons et on voit
+// la bobine KM1, le contact d'auto-maintien et le moteur réagir.
+// ---------------------------------------------------------------------------
+window.ACTIVITES.automaintien = el => {
+  let marche = false, arret = false, km = false, thermique = true, aux = true, angle = 0;
+  el.innerHTML = `
+    <h3 style="margin:0 0 4px">Démarre et arrête le moteur</h3>
+    <p style="margin:0 0 10px">Appuie sur Marche puis relâche. Essaie ensuite sans le contact d'auto-maintien, et provoque une surcharge.</p>
+    <svg viewBox="0 0 600 300" class="automaintien" role="img" aria-label="Schéma de commande et moteur"></svg>
+    <div class="actions">
+      <button class="btn" id="am-marche" style="background:#2a9d5c;color:#fff">Marche (S2)</button>
+      <button class="btn" id="am-arret" style="background:#d64545;color:#fff">Arrêt (S1)</button>
+      <button class="btn second" id="am-th">Provoquer une surcharge</button>
+      <button class="btn second" id="am-aux" aria-pressed="true">Contact d'auto-maintien : présent</button>
+    </div>
+    <p class="retour ok" aria-live="polite"></p>`;
+  const svg = el.querySelector('svg'), ret = el.querySelector('.retour');
+  const calc = () => {
+    km = thermique && !arret && (marche || (km && aux));
+    ret.textContent = !thermique ? "Le relais thermique F1 a détecté une surcharge : son contact 95-96 s'ouvre, la bobine KM1 n'est plus alimentée, le moteur s'arrête. Il faut réarmer F1 après avoir trouvé la cause."
+      : km && !marche ? "Le moteur tourne alors que tu as relâché Marche : c'est le contact 13-14 de KM1, en parallèle sur S2, qui maintient la bobine. C'est l'auto-maintien."
+      : km ? "S2 est enfoncé : la bobine KM1 est alimentée, ses contacts de puissance se ferment, le moteur démarre."
+      : !aux ? "Sans contact d'auto-maintien, le moteur ne tourne que tant qu'on garde le doigt sur Marche : c'est une commande « à impulsion »."
+      : "Moteur arrêté. La bobine KM1 n'est pas alimentée.";
+  };
+  const c = on => on ? '#d62828' : 'currentColor';
+  const dessiner = () => {
+    const l1 = thermique, l2 = l1 && !arret;
+    const viaAux = l2 && aux && km;
+    svg.innerHTML = `
+      <text x="20" y="22" class="t">Commande (230 V)</text>
+      <path d="M40 35V270" stroke="${c(true)}" stroke-width="3"/><text x="46" y="50" class="p">L</text>
+      <path d="M40 60H90" stroke="${c(l1)}" stroke-width="3"/>
+      <text x="92" y="50" class="p">F1 95-96</text>
+      <path d="M90 60 L118 ${thermique ? 60 : 44}" stroke="${c(l1)}" stroke-width="3"/><path d="M120 60H160" stroke="${c(l1)}" stroke-width="3"/>
+      <text x="168" y="50" class="p">S1 arrêt</text>
+      <path d="M160 60 L188 ${arret ? 44 : 60}" stroke="${c(l1)}" stroke-width="3"/><path d="M190 60H230V40M230 60V80" stroke="${c(l2)}" stroke-width="3"/>
+      <path d="M230 40H260" stroke="${c(l2)}" stroke-width="3"/><path d="M260 40 L288 ${marche ? 40 : 26}" stroke="${c(l2)}" stroke-width="3"/><path d="M290 40H330V60" stroke="${c(l2 && marche)}" stroke-width="3"/>
+      <text x="262" y="20" class="p">S2 marche</text>
+      ${aux ? `<path d="M230 80H260" stroke="${c(l2)}" stroke-width="3"/><path d="M260 80 L288 ${km ? 80 : 66}" stroke="${c(l2)}" stroke-width="3"/><path d="M290 80H330V60" stroke="${c(viaAux)}" stroke-width="3"/><text x="258" y="102" class="p">KM1 13-14</text>` : `<text x="250" y="102" class="p">(pas d'auto-maintien)</text>`}
+      <path d="M330 60H370" stroke="${c(km)}" stroke-width="3"/>
+      <rect x="370" y="45" width="50" height="30" fill="${km ? '#ffe680' : 'none'}" stroke="currentColor" stroke-width="3"/><text x="395" y="98" class="p" text-anchor="middle">Bobine KM1</text>
+      <path d="M420 60H460V270" stroke="currentColor" stroke-width="3"/><text x="466" y="80" class="p">N</text>
+      <text x="20" y="150" class="t">Puissance (400 V)</text>
+      ${[0, 1, 2].map(i => `<path d="M${80 + i * 40} 165V185" stroke="${c(true)}" stroke-width="3"/><path d="M${80 + i * 40} 185 L${80 + i * 40 + (km ? 0 : 12)} 205" stroke="${c(true)}" stroke-width="3"/><path d="M${80 + i * 40} 207V230" stroke="${c(km)}" stroke-width="3"/>`).join('')}
+      <text x="200" y="200" class="p">KM1</text>
+      <g transform="translate(120 262)"><circle r="26" fill="none" stroke="currentColor" stroke-width="3"/><g transform="rotate(${angle})">${[0, 120, 240].map(a => `<path d="M0 0L0 -20" stroke="#14213d" stroke-width="6" stroke-linecap="round" transform="rotate(${a})" class="pale"/>`).join('')}</g></g>
+      <path d="M80 230V250H94M160 230V250H146M120 230V236" stroke="${c(km)}" stroke-width="3" fill="none"/>
+      <text x="160" y="290" class="p">Moteur ${km ? 'en marche' : 'arrêté'}</text>`;
+  };
+  const maj = () => { calc(); dessiner(); };
+  const bM = el.querySelector('#am-marche'), bA = el.querySelector('#am-arret');
+  const presse = (set) => ['pointerdown', 'keydown'].forEach(ev => set.b.addEventListener(ev, e => { if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return; set.f(true); maj(); }));
+  const lache = (set) => ['pointerup', 'pointerleave', 'keyup', 'blur'].forEach(ev => set.b.addEventListener(ev, () => { set.f(false); maj(); }));
+  [{ b: bM, f: v => { marche = v; } }, { b: bA, f: v => { arret = v; } }].forEach(s => { presse(s); lache(s); });
+  el.querySelector('#am-th').addEventListener('click', e => {
+    thermique = !thermique;
+    e.target.textContent = thermique ? 'Provoquer une surcharge' : 'Réarmer le relais thermique';
+    maj();
+  });
+  el.querySelector('#am-aux').addEventListener('click', e => {
+    aux = !aux;
+    e.target.setAttribute('aria-pressed', aux);
+    e.target.textContent = `Contact d'auto-maintien : ${aux ? 'présent' : 'retiré'}`;
+    maj();
+  });
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const boucle = () => { if (!el.isConnected) return; if (km && !reduit) { angle = (angle + 12) % 360; dessiner(); } requestAnimationFrame(boucle); };
+  maj(); boucle();
+};

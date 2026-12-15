@@ -1,0 +1,106 @@
+{
+ "id": "E1",
+ "titre": "Photovoltaïque en autoconsommation",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Produire sa propre électricité"
+  },
+  {
+   "type": "texte",
+   "texte": "Les panneaux photovoltaïques transforment la lumière en courant continu. Un onduleur le convertit en courant alternatif 230 V, injecté dans le tableau du logement. Ce qui n'est pas consommé sur place repart vers le réseau (vente du surplus) ou dans une batterie."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Côté continu (DC) : panneaux, câbles solaires, interrupteur-sectionneur DC, parafoudre DC. La tension peut dépasser 500 V continu : danger, même en plein jour sans réseau.",
+    "Côté alternatif (AC) : onduleur, disjoncteur et différentiel dédiés, raccordement au tableau.",
+    "Micro-onduleurs : un petit onduleur sous chaque panneau, il n'y a plus de haute tension continue sur le toit."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Remets chaque élément du bon côté",
+   "paires": [
+    {
+     "g": "Câble solaire entre panneaux",
+     "d": "Côté continu (DC)"
+    },
+    {
+     "g": "Disjoncteur de l'onduleur dans le tableau",
+     "d": "Côté alternatif (AC)"
+    },
+    {
+     "g": "Sectionneur avant l'onduleur",
+     "d": "Côté continu (DC)"
+    },
+    {
+     "g": "Différentiel du circuit photovoltaïque",
+     "d": "Côté alternatif (AC)"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Un panneau éclairé produit toujours une tension, même déconnecté du réseau. Couvre-le ou travaille de nuit pour intervenir sur le côté continu."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Que produit un panneau photovoltaïque ?",
+   "choix": [
+    "Du courant alternatif",
+    "Du courant continu",
+    "Du triphasé",
+    "De la chaleur seulement"
+   ],
+   "bonne": 1,
+   "explication": "Le panneau produit du continu, l'onduleur le convertit."
+  },
+  {
+   "question": "Quel appareil transforme le continu en alternatif ?",
+   "choix": [
+    "Le compteur",
+    "L'onduleur",
+    "Le parafoudre",
+    "Le différentiel"
+   ],
+   "bonne": 1,
+   "explication": "C'est le rôle de l'onduleur."
+  },
+  {
+   "question": "Pourquoi le côté DC est-il dangereux même réseau coupé ?",
+   "choix": [
+    "Il ne l'est pas",
+    "Les panneaux produisent tant qu'il y a de la lumière",
+    "À cause du compteur",
+    "À cause de la terre"
+   ],
+   "bonne": 1,
+   "explication": "Couper le réseau n'arrête pas les panneaux."
+  },
+  {
+   "question": "Avantage des micro-onduleurs ?",
+   "choix": [
+    "Moins chers",
+    "Pas de haute tension continue sur le toit",
+    "Pas besoin de tableau",
+    "Plus de puissance"
+   ],
+   "bonne": 1,
+   "explication": "Chaque panneau a son onduleur, la tension continue reste faible."
+  },
+  {
+   "question": "Que devient l'énergie produite non consommée ?",
+   "choix": [
+    "Elle est perdue",
+    "Elle part au réseau ou en batterie",
+    "Elle grille l'onduleur",
+    "Elle chauffe les câbles"
+   ],
+   "bonne": 1,
+   "explication": "Elle est injectée ou stockée."
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "id": "I2",
+ "titre": "Le moteur asynchrone triphasé",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Le moteur le plus utilisé au monde"
+  },
+  {
+   "type": "texte",
+   "texte": "Le moteur asynchrone est simple, solide et sans entretien. Le stator (la partie fixe) reçoit les trois phases et crée un champ magnétique tournant. Le rotor (la partie qui tourne) est entraîné par ce champ, un peu moins vite que lui : c'est le glissement."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Vitesse du champ à 50 Hz : 3 000 tr/min (2 pôles), 1 500 tr/min (4 pôles), 1 000 tr/min (6 pôles).",
+    "Vitesse réelle un peu plus faible, par exemple 1 450 tr/min pour un 4 pôles.",
+    "Pour changer le sens de rotation, on inverse deux phases."
+   ]
+  },
+  {
+   "type": "titre",
+   "texte": "Étoile ou triangle ?"
+  },
+  {
+   "type": "texte",
+   "texte": "La plaque signalétique indique deux tensions, par exemple 230/400 V. La plus petite est la tension que supporte un enroulement. On couple pour que chaque enroulement reçoive cette tension."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Plaque 230/400 V sur un réseau 400 V : couplage étoile (barrettes horizontales reliant W2, U2, V2).",
+    "Plaque 400/690 V sur un réseau 400 V : couplage triangle (3 barrettes verticales)."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Lis la plaque et choisis le couplage",
+   "paires": [
+    {
+     "g": "230/400 V sur réseau 400 V",
+     "d": "Étoile"
+    },
+    {
+     "g": "400/690 V sur réseau 400 V",
+     "d": "Triangle"
+    },
+    {
+     "g": "230/400 V sur réseau 230 V entre phases",
+     "d": "Triangle"
+    },
+    {
+     "g": "Inverser le sens de rotation",
+     "d": "Permuter deux phases"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Avant de brancher un moteur, lis toujours la plaque : un 230/400 V couplé en triangle sur du 400 V grille en quelques minutes."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Comment inverse-t-on le sens d'un moteur triphasé ?",
+   "choix": [
+    "On inverse les trois phases",
+    "On permute deux phases",
+    "On inverse phase et neutre",
+    "On change le couplage"
+   ],
+   "bonne": 1,
+   "explication": "Permuter deux phases inverse le sens du champ tournant."
+  },
+  {
+   "question": "Plaque 230/400 V, réseau 400 V : quel couplage ?",
+   "choix": [
+    "Étoile",
+    "Triangle",
+    "Aucun",
+    "Les deux"
+   ],
+   "bonne": 0,
+   "explication": "Chaque enroulement supporte 230 V : en étoile il reçoit 400 ÷ √3 = 230 V."
+  },
+  {
+   "question": "Vitesse du champ tournant d'un moteur 4 pôles à 50 Hz ?",
+   "choix": [
+    "3 000 tr/min",
+    "1 500 tr/min",
+    "1 000 tr/min",
+    "750 tr/min"
+   ],
+   "bonne": 1,
+   "explication": "n = 60 × f ÷ paires de pôles = 60 × 50 ÷ 2 = 1 500 tr/min."
+  },
+  {
+   "question": "Comment s'appelle la partie fixe du moteur ?",
+   "choix": [
+    "Rotor",
+    "Stator",
+    "Bornier",
+    "Ventilateur"
+   ],
+   "bonne": 1,
+   "explication": "Le stator porte les enroulements."
+  },
+  {
+   "question": "Pourquoi le rotor tourne-t-il un peu moins vite que le champ ?",
+   "choix": [
+    "Usure",
+    "Glissement, nécessaire pour créer le couple",
+    "Mauvais couplage",
+    "Fréquence trop basse"
+   ],
+   "bonne": 1,
+   "explication": "Sans glissement, il n'y aurait pas de courant induit dans le rotor, donc pas de couple."
+  }
+ ]
+}

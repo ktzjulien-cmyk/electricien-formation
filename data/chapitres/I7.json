@@ -1,0 +1,120 @@
+{
+ "id": "I7",
+ "titre": "Capteurs et détecteurs",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Les yeux de la machine"
+  },
+  {
+   "type": "texte",
+   "texte": "Les capteurs informent l'automate ou le circuit de commande : une pièce est arrivée, une porte est fermée, un niveau est atteint."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Fin de course mécanique : un levier est poussé par la pièce, un contact s'ouvre ou se ferme. Simple et robuste.",
+    "Détecteur inductif : détecte le métal sans contact, à quelques millimètres.",
+    "Détecteur capacitif : détecte presque tout (bois, plastique, liquide) à travers une paroi.",
+    "Détecteur photoélectrique : un faisceau lumineux coupé ou renvoyé. Barrage, reflex ou proximité, jusqu'à plusieurs mètres."
+   ]
+  },
+  {
+   "type": "titre",
+   "texte": "Câbler un détecteur 3 fils"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Marron : + 24 V.",
+    "Bleu : 0 V.",
+    "Noir : la sortie, vers l'entrée de l'automate.",
+    "PNP : la sortie envoie du +24 V quand l'objet est détecté. C'est le plus courant en Europe."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Quel capteur pour détecter…",
+   "paires": [
+    {
+     "g": "Une pièce en acier à 3 mm",
+     "d": "Détecteur inductif"
+    },
+    {
+     "g": "Le niveau de grain dans une trémie en plastique",
+     "d": "Détecteur capacitif"
+    },
+    {
+     "g": "Un carton qui passe à 2 m",
+     "d": "Détecteur photoélectrique"
+    },
+    {
+     "g": "Une porte de protection fermée",
+     "d": "Fin de course mécanique de sécurité"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Un inductif qui ne détecte plus ? Regarde sa LED : si elle s'allume mais que l'automate ne voit rien, le problème est dans le câblage du fil noir."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Quel détecteur ne voit que le métal ?",
+   "choix": [
+    "Capacitif",
+    "Inductif",
+    "Photoélectrique",
+    "Fin de course"
+   ],
+   "bonne": 1,
+   "explication": "L'inductif réagit aux matériaux métalliques."
+  },
+  {
+   "question": "Sur un détecteur 3 fils, le fil marron est…",
+   "choix": [
+    "le 0 V",
+    "le + 24 V",
+    "la sortie",
+    "la terre"
+   ],
+   "bonne": 1,
+   "explication": "Marron + 24 V, bleu 0 V, noir sortie."
+  },
+  {
+   "question": "Un détecteur PNP envoie quoi sur sa sortie quand il détecte ?",
+   "choix": [
+    "0 V",
+    "+24 V",
+    "230 V",
+    "Rien"
+   ],
+   "bonne": 1,
+   "explication": "PNP = sortie au + quand il détecte."
+  },
+  {
+   "question": "Quel détecteur pour voir un liquide à travers une cuve en plastique ?",
+   "choix": [
+    "Inductif",
+    "Capacitif",
+    "Fin de course",
+    "Thermique"
+   ],
+   "bonne": 1,
+   "explication": "Le capacitif détecte à travers des parois non métalliques."
+  },
+  {
+   "question": "Quel capteur a une très longue portée ?",
+   "choix": [
+    "Inductif",
+    "Capacitif",
+    "Photoélectrique",
+    "Fin de course"
+   ],
+   "bonne": 2,
+   "explication": "Le photoélectrique en barrage peut porter à plusieurs mètres."
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "id": "I1",
+ "titre": "Distribution en atelier",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Du transformateur aux machines"
+  },
+  {
+   "type": "texte",
+   "texte": "Une usine reçoit souvent la haute tension et possède son propre transformateur, qui la ramène à 400 V triphasé. Un tableau général basse tension (TGBT) répartit ensuite l'énergie vers des tableaux divisionnaires, puis vers chaque machine."
+  },
+  {
+   "type": "titre",
+   "texte": "Les régimes de neutre"
+  },
+  {
+   "type": "texte",
+   "texte": "Le régime de neutre dit comment le neutre du transformateur et les masses des machines sont reliés à la terre. Il décide de ce qui se passe au premier défaut d'isolement."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "TT : neutre à la terre, masses à la terre. Un différentiel coupe au premier défaut. C'est le régime des logements.",
+    "TN : masses reliées au neutre. Le premier défaut devient un court-circuit, le disjoncteur coupe très vite. Fréquent dans l'industrie.",
+    "IT : neutre isolé ou relié par une forte impédance. Le premier défaut ne coupe pas : un contrôleur permanent d'isolement (CPI) le signale. On garde la production en marche (hôpitaux, process continus)."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Quel régime pour quelle situation ?",
+   "paires": [
+    {
+     "g": "Maison individuelle",
+     "d": "TT"
+    },
+    {
+     "g": "Bloc opératoire, il ne faut jamais couper",
+     "d": "IT"
+    },
+    {
+     "g": "Atelier avec son propre transformateur, coupure rapide",
+     "d": "TN"
+    },
+    {
+     "g": "Le CPI sonne mais la machine tourne encore",
+     "d": "IT"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "En IT, le premier défaut ne coupe rien mais il faut le chercher tout de suite : au deuxième défaut, c'est un court-circuit."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Quel régime de neutre trouve-t-on dans les logements ?",
+   "choix": [
+    "TT",
+    "TN",
+    "IT",
+    "TN-C"
+   ],
+   "bonne": 0,
+   "explication": "Le réseau public distribue en TT."
+  },
+  {
+   "question": "En IT, que se passe-t-il au premier défaut ?",
+   "choix": [
+    "Le disjoncteur coupe",
+    "Le CPI signale le défaut sans couper",
+    "Le transformateur s'arrête",
+    "Rien n'est détecté"
+   ],
+   "bonne": 1,
+   "explication": "La continuité de service est maintenue, le CPI alerte."
+  },
+  {
+   "question": "En TN, les masses sont reliées…",
+   "choix": [
+    "à une terre séparée",
+    "au neutre",
+    "à rien",
+    "à la phase"
+   ],
+   "bonne": 1,
+   "explication": "Le défaut devient un court-circuit phase-neutre éliminé par le disjoncteur."
+  },
+  {
+   "question": "Que veut dire TGBT ?",
+   "choix": [
+    "Tableau général basse tension",
+    "Transformateur général basse tension",
+    "Terre générale du bâtiment",
+    "Tension générale basse tension"
+   ],
+   "bonne": 0,
+   "explication": "Le TGBT répartit l'énergie dans le bâtiment."
+  },
+  {
+   "question": "Pourquoi choisir l'IT dans un hôpital ?",
+   "choix": [
+    "C'est moins cher",
+    "Pour ne pas couper au premier défaut",
+    "Pour réduire la tension",
+    "Pour éviter les différentiels"
+   ],
+   "bonne": 1,
+   "explication": "La continuité de service est vitale."
+  }
+ ]
+}

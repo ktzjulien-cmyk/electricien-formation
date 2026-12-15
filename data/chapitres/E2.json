@@ -1,0 +1,108 @@
+{
+ "id": "E2",
+ "titre": "Bornes de recharge (IRVE)",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Recharger une voiture électrique"
+  },
+  {
+   "type": "texte",
+   "texte": "Une borne de recharge (IRVE) tire une forte puissance pendant des heures : son circuit doit être dédié et bien dimensionné. Au-delà de 3,7 kW, l'installateur doit avoir une qualification IRVE."
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Prise renforcée 3,7 kW : circuit dédié, 2,5 mm² minimum, disjoncteur 20 A.",
+    "Borne 7,4 kW en monophasé : 32 A, en général 10 mm² selon la longueur.",
+    "Borne 11 ou 22 kW : en triphasé.",
+    "Différentiel 30 mA dédié, de type A avec détection du courant continu dans la borne, ou de type B.",
+    "Un délesteur ou un pilotage évite de dépasser la puissance de l'abonnement quand la maison consomme beaucoup."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Puissance et installation",
+   "paires": [
+    {
+     "g": "Prise renforcée 3,7 kW",
+     "d": "Circuit dédié 20 A"
+    },
+    {
+     "g": "Borne 7,4 kW monophasé",
+     "d": "Protection 32 A"
+    },
+    {
+     "g": "Borne 22 kW",
+     "d": "Alimentation triphasée"
+    },
+    {
+     "g": "Éviter de dépasser l'abonnement",
+     "d": "Délestage ou pilotage"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Avant de proposer une borne 7,4 kW, vérifie la puissance de l'abonnement du client : avec 6 kVA, la borne seule le ferait déjà disjoncter."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "À partir de quelle puissance faut-il une qualification IRVE ?",
+   "choix": [
+    "1 kW",
+    "3,7 kW",
+    "22 kW",
+    "Jamais"
+   ],
+   "bonne": 1,
+   "explication": "Au-delà de 3,7 kW, la qualification est obligatoire."
+  },
+  {
+   "question": "Quelle protection pour une borne 7,4 kW monophasée ?",
+   "choix": [
+    "16 A",
+    "20 A",
+    "32 A",
+    "63 A"
+   ],
+   "bonne": 2,
+   "explication": "7 400 W ÷ 230 V ≈ 32 A."
+  },
+  {
+   "question": "Pourquoi un délesteur ?",
+   "choix": [
+    "Pour charger plus vite",
+    "Pour ne pas dépasser la puissance de l'abonnement",
+    "Pour la terre",
+    "Pour le Consuel"
+   ],
+   "bonne": 1,
+   "explication": "Il réduit ou coupe la charge quand la maison consomme beaucoup."
+  },
+  {
+   "question": "Une borne 22 kW est alimentée en…",
+   "choix": [
+    "monophasé",
+    "triphasé",
+    "continu",
+    "12 V"
+   ],
+   "bonne": 1,
+   "explication": "22 kW = 32 A sur trois phases en 400 V."
+  },
+  {
+   "question": "Quel différentiel pour une borne ?",
+   "choix": [
+    "Aucun",
+    "30 mA type A avec détection DC, ou type B",
+    "500 mA",
+    "Type AC seul"
+   ],
+   "bonne": 1,
+   "explication": "Les véhicules peuvent provoquer des fuites continues que le type AC ne voit pas."
+  }
+ ]
+}

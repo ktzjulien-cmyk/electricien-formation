@@ -1,0 +1,123 @@
+{
+ "id": "I9",
+ "titre": "L'armoire électrique",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Une armoire bien faite"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "La puissance (sectionneur, disjoncteurs, contacteurs) est séparée de la commande (relais, automate, alimentations 24 V).",
+    "Les fils passent en goulottes, remplies à 70 % au plus pour laisser de la place.",
+    "Chaque fil est repéré aux deux bouts, avec le même numéro que sur le schéma.",
+    "Toutes les liaisons vers l'extérieur passent par un bornier repéré (X1, X2…).",
+    "La porte et les parties métalliques sont reliées à la terre par des tresses."
+   ]
+  },
+  {
+   "type": "titre",
+   "texte": "Les couleurs dans une machine (NF EN 60204-1)"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Noir : puissance, en alternatif et en continu.",
+    "Rouge : commande en alternatif.",
+    "Bleu foncé : commande en courant continu.",
+    "Bleu clair : neutre.",
+    "Vert et jaune : protection (terre).",
+    "Orange : circuits qui restent sous tension quand le sectionneur est ouvert."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Les couleurs d'une armoire",
+   "paires": [
+    {
+     "g": "Puissance 400 V",
+     "d": "Noir"
+    },
+    {
+     "g": "Commande 230 V alternatif",
+     "d": "Rouge"
+    },
+    {
+     "g": "Commande 24 V continu",
+     "d": "Bleu foncé"
+    },
+    {
+     "g": "Circuit encore alimenté après sectionnement",
+     "d": "Orange"
+    },
+    {
+     "g": "Protection équipotentielle",
+     "d": "Vert et jaune"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Un fil orange dans une armoire, c'est un avertissement : même sectionneur ouvert, ce circuit peut être sous tension."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Quelle couleur pour la commande en 24 V continu ?",
+   "choix": [
+    "Rouge",
+    "Noir",
+    "Bleu foncé",
+    "Orange"
+   ],
+   "bonne": 2,
+   "explication": "Bleu foncé pour la commande en continu."
+  },
+  {
+   "question": "Que signale un fil orange ?",
+   "choix": [
+    "Un neutre",
+    "Un circuit encore sous tension sectionneur ouvert",
+    "La terre",
+    "La puissance"
+   ],
+   "bonne": 1,
+   "explication": "Il vient souvent d'une autre source."
+  },
+  {
+   "question": "Jusqu'à combien remplit-on une goulotte ?",
+   "choix": [
+    "50 %",
+    "70 %",
+    "100 %",
+    "Sans limite"
+   ],
+   "bonne": 1,
+   "explication": "On garde de la place pour la ventilation et les ajouts."
+  },
+  {
+   "question": "Par où passent les liaisons vers l'extérieur de l'armoire ?",
+   "choix": [
+    "Directement sur les appareils",
+    "Par un bornier repéré",
+    "Par la goulotte",
+    "Par la porte"
+   ],
+   "bonne": 1,
+   "explication": "Le bornier facilite le câblage et le dépannage."
+  },
+  {
+   "question": "Pourquoi relie-t-on la porte à la terre ?",
+   "choix": [
+    "Pour la fermer",
+    "Pour qu'elle ne soit pas sous tension en cas de défaut",
+    "Pour l'esthétique",
+    "Ce n'est pas utile"
+   ],
+   "bonne": 1,
+   "explication": "C'est une masse métallique, elle doit être à la terre."
+  }
+ ]
+}

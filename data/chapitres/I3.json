@@ -1,0 +1,128 @@
+{
+ "id": "I3",
+ "titre": "Contacteur, relais thermique, disjoncteur-moteur",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "La chaîne de protection d'un moteur"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Le sectionneur (Q) : isole le départ moteur pour travailler en sécurité, souvent avec des fusibles aM.",
+    "Le contacteur (KM) : commande le moteur à distance grâce à sa bobine (A1-A2). Ses contacts de puissance sont repérés 1-2, 3-4, 5-6.",
+    "Le relais thermique (F) : protège contre les surcharges. On le règle au courant nominal indiqué sur la plaque du moteur. Son contact 95-96 coupe la commande.",
+    "Le disjoncteur-moteur (Q) : réunit sectionnement, protection contre les courts-circuits et contre les surcharges dans un seul appareil."
+   ]
+  },
+  {
+   "type": "symboles",
+   "items": [
+    {
+     "symbole": "bobine",
+     "nom": "Bobine KM"
+    },
+    {
+     "symbole": "contact_no",
+     "nom": "Contact NO (13-14)"
+    },
+    {
+     "symbole": "contact_nf",
+     "nom": "Contact NF (21-22)"
+    },
+    {
+     "symbole": "moteur",
+     "nom": "Moteur M"
+    }
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Rôle de chaque appareil",
+   "paires": [
+    {
+     "g": "Contacteur",
+     "d": "Commander le moteur à distance"
+    },
+    {
+     "g": "Relais thermique",
+     "d": "Protéger contre la surcharge"
+    },
+    {
+     "g": "Fusible aM",
+     "d": "Protéger contre le court-circuit"
+    },
+    {
+     "g": "Sectionneur",
+     "d": "Isoler pour travailler en sécurité"
+    },
+    {
+     "g": "Disjoncteur-moteur",
+     "d": "Tout-en-un : isole et protège"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Le relais thermique se règle au courant de la plaque du moteur, pas au calibre du contacteur. Un réglage trop haut ne protège plus rien."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Quelles bornes alimentent la bobine d'un contacteur ?",
+   "choix": [
+    "1-2",
+    "13-14",
+    "A1-A2",
+    "95-96"
+   ],
+   "bonne": 2,
+   "explication": "A1 et A2 sont les bornes de la bobine."
+  },
+  {
+   "question": "À quelle valeur règle-t-on le relais thermique ?",
+   "choix": [
+    "Au calibre du contacteur",
+    "Au courant nominal du moteur",
+    "À 2 fois le courant du moteur",
+    "Au maximum"
+   ],
+   "bonne": 1,
+   "explication": "On le règle au courant indiqué sur la plaque."
+  },
+  {
+   "question": "Quel contact du relais thermique coupe la commande ?",
+   "choix": [
+    "95-96",
+    "97-98",
+    "13-14",
+    "1-2"
+   ],
+   "bonne": 0,
+   "explication": "95-96 est un contact NF qui s'ouvre en cas de surcharge."
+  },
+  {
+   "question": "Quel fusible protège un départ moteur ?",
+   "choix": [
+    "gG",
+    "aM",
+    "Type B",
+    "Type AC"
+   ],
+   "bonne": 1,
+   "explication": "Le fusible aM accepte les pointes de démarrage."
+  },
+  {
+   "question": "Quel appareil réunit isolement, court-circuit et surcharge ?",
+   "choix": [
+    "Contacteur",
+    "Disjoncteur-moteur",
+    "Relais thermique",
+    "Télérupteur"
+   ],
+   "bonne": 1,
+   "explication": "Le disjoncteur-moteur fait les trois."
+  }
+ ]
+}
