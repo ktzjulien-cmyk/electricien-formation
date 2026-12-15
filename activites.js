@@ -325,6 +325,13 @@ window.ACTIVITES.cablage = (el, opts) => {
 };
 
 // Vue 3D chargée à la demande (Three.js est inclus dans l'appli pour le hors ligne).
+const vue3d = nom => el => {
+  el.innerHTML = '<p class="aide">Chargement de la vue 3D…</p>';
+  import('./activite3d.js').then(m => m[nom](el)).catch(() => { el.innerHTML = '<p>La vue 3D ne peut pas s\'afficher sur cet appareil.</p>'; });
+};
+window.ACTIVITES.salle3d = vue3d('salleDeBain');
+window.ACTIVITES.moteur3d = vue3d('moteur');
+window.ACTIVITES.tableau3d = vue3d('tableau3d');
 window.ACTIVITES.interrupteur3d = el => {
   el.innerHTML = '<p class="aide">Chargement de la vue 3D…</p>';
   import('./activite3d.js').then(m => m.interrupteur(el)).catch(() => { el.innerHTML = '<p>La vue 3D ne peut pas s\'afficher sur cet appareil.</p>'; });

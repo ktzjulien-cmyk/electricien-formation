@@ -19,6 +19,10 @@
    ]
   },
   {
+   "type": "activite",
+   "activite": "moteur3d"
+  },
+  {
    "type": "titre",
    "texte": "Étoile ou triangle ?"
   },
