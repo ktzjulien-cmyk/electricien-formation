@@ -17,6 +17,10 @@
    ]
   },
   {
+   "type": "activite",
+   "activite": "tableau"
+  },
+  {
    "type": "titre",
    "texte": "Câbler proprement"
   },

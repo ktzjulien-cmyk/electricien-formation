@@ -71,6 +71,21 @@ window.CABLAGES = {
     ],
     attendu: s => s.S1 !== s.S2,
     inverseOk: true // allumé ou éteint au départ : les deux sont justes
+  },
+  // Télérupteur : 3 poussoirs, 1 télérupteur, 1 lampe.
+  'telerupteur': {
+    titre: 'Câble un télérupteur avec 3 poussoirs',
+    consigne: "Chaque poussoir doit allumer puis éteindre la lampe. Câble le circuit de commande (poussoirs vers la bobine A1-A2) et le circuit de puissance (contact 1-2 vers la lampe).",
+    largeur: 690,
+    impulsion: true,
+    composants: [
+      { id: 'tab', type: 'tableau', x: 20, y: 40 },
+      { id: 'P1', type: 'poussoir', x: 140, y: 60, nom: 'Poussoir 1' },
+      { id: 'P2', type: 'poussoir', x: 235, y: 60, nom: 'Poussoir 2' },
+      { id: 'P3', type: 'poussoir', x: 330, y: 60, nom: 'Poussoir 3' },
+      { id: 'TL', type: 'telerupteur', x: 430, y: 60, nom: 'Télérupteur' },
+      { id: 'H1', type: 'lampe', x: 580, y: 60, nom: 'Lampe' }
+    ]
   }
 };
 
@@ -90,11 +105,14 @@ function bornesDe(k) {
     case 'inter': return [b('1', 30, 120, 'Borne 1'), b('2', 70, 120, 'Borne 2')];
     case 'vv': return [b('C', 20, 120, 'Commun (C)'), b('1', 50, 120, 'Navette 1'), b('2', 80, 120, 'Navette 2')];
     case 'lampe': return [b('a', 25, 120, 'Borne a'), b('b', 65, 120, 'Borne b')];
+    case 'poussoir': return [b('1', 20, 120, 'Borne 1'), b('2', 60, 120, 'Borne 2')];
+    case 'telerupteur': return [b('A1', 5, 120, 'Bobine A1'), b('A2', 35, 120, 'Bobine A2'), b('1', 75, 120, 'Contact 1'), b('2', 105, 120, 'Contact 2')];
   }
 }
 function liaisonsInternes(k, etat) {
   if (k.type === 'inter') return etat ? [[`${k.id}.1`, `${k.id}.2`]] : [];
   if (k.type === 'vv') return [[`${k.id}.C`, `${k.id}.${etat ? 2 : 1}`]];
+  if (k.type === 'poussoir' || k.type === 'telerupteur') return etat ? [[`${k.id}.1`, `${k.id}.2`]] : [];
   return [];
 }
 
@@ -111,10 +129,40 @@ function simuler(cfg, fils, etats) {
     const a = f(`${k.id}.a`), b = f(`${k.id}.b`);
     return { id: k.id, allumee: !cc && ((a === L && b === N) || (a === N && b === L)) };
   });
-  return { cc, lampes };
+  const bobines = Object.fromEntries(cfg.composants.filter(k => k.type === 'telerupteur').map(k => {
+    const a = f(`${k.id}.A1`), b = f(`${k.id}.A2`);
+    return [k.id, !cc && ((a === L && b === N) || (a === N && b === L))];
+  }));
+  return { cc, lampes, bobines };
+}
+
+function verifierImpulsion(cfg, fils) {
+  const pous = cfg.composants.filter(k => k.type === 'poussoir').map(k => k.id);
+  const tl = cfg.composants.find(k => k.type === 'telerupteur').id;
+  const pb = [];
+  let etat = false;
+  const base = () => Object.fromEntries([...pous.map(p => [p, false]), [tl, etat]]);
+  for (const e0 of [false, true]) {
+    const r = simuler(cfg, fils, { ...base(), [tl]: e0 });
+    if (r.cc) { pb.push("Court-circuit : la phase touche directement le neutre. Au tableau, le disjoncteur aurait sauté !"); break; }
+    if (r.bobines[tl]) { pb.push("La bobine du télérupteur est alimentée en permanence, sans appui : elle va chauffer et le télérupteur ne bascule pas."); break; }
+  }
+  let avant = simuler(cfg, fils, base()).lampes[0].allumee;
+  for (const p of [...pous, ...pous]) {
+    if (pb.length) break;
+    const r = simuler(cfg, fils, { ...base(), [p]: true });
+    if (r.cc) { pb.push(`Court-circuit quand on appuie sur ${p} : le poussoir relie directement la phase au neutre.`); break; }
+    if (!r.bobines[tl]) { pb.push(`Un appui sur ${p} n'alimente pas la bobine A1-A2 du télérupteur.`); break; }
+    etat = !etat;
+    const apres = simuler(cfg, fils, base()).lampes[0].allumee;
+    if (apres === avant) { pb.push("La bobine bascule bien, mais la lampe ne change pas d'état : vérifie le circuit de puissance (contact 1-2 vers la lampe, neutre à la lampe)."); break; }
+    avant = apres;
+  }
+  return pb;
 }
 
 function verifier(cfg, fils) {
+  if (cfg.impulsion) return finVerif(fils, verifierImpulsion(cfg, fils));
   const inters = cfg.composants.filter(k => k.type === 'inter' || k.type === 'vv').map(k => k.id);
   const combos = 1 << inters.length;
   const pb = [];
@@ -128,9 +176,13 @@ function verifier(cfg, fils) {
     if (on !== !voulu) inverse = false;
   }
   if (!pb.length && !direct && !inverse) pb.push("La lampe ne réagit pas comme prévu quand on actionne les interrupteurs. Teste chaque position pour trouver où ça coince.");
+  return finVerif(fils, pb);
+}
+
+function finVerif(fils, pb) {
   const avert = [];
   const coul = id => fils.filter(w => w.c === id);
-  if (fils.some(w => w.c === 'bleu' && ![w.a, w.b].some(x => x === 'tab.N' || /\.(a|b)$/.test(x)))) avert.push("Le fil bleu est réservé au neutre : ne l'utilise pas ailleurs.");
+  if (fils.some(w => w.c === 'bleu' && ![w.a, w.b].some(x => x === 'tab.N' || /\.(a|b|A2)$/.test(x)))) avert.push("Le fil bleu est réservé au neutre : ne l'utilise pas ailleurs.");
   const neutreFil = fils.find(w => w.a === 'tab.N' || w.b === 'tab.N');
   if (neutreFil && neutreFil.c !== 'bleu') avert.push("Le neutre se câble toujours en bleu.");
   const phaseFil = fils.find(w => w.a === 'tab.L' || w.b === 'tab.L');
@@ -152,7 +204,7 @@ window.ACTIVITES.cablage = (el, opts) => {
     <div class="palette" role="radiogroup" aria-label="Couleur du fil">
       ${COULEURS.map(c => `<button role="radio" data-c="${c.id}" style="--fc:${c.c}" aria-checked="${c.id === couleur}">${c.nom}</button>`).join('')}
     </div>
-    <svg class="cablage" viewBox="0 0 600 340" aria-label="Plan de câblage"></svg>
+    <svg class="cablage" viewBox="0 0 ${cfg.largeur || 600} 340" aria-label="Plan de câblage"></svg>
     <p class="aide">Touche une borne puis une autre pour tirer un fil. Touche un fil pour le retirer. Touche un interrupteur pour le basculer.</p>
     <div class="actions">
       <button class="btn" data-a="verif">Vérifier mon câblage</button>
@@ -180,6 +232,23 @@ window.ACTIVITES.cablage = (el, opts) => {
           <path d="M${k.x + 25} ${k.y + 120} V${k.y + 80} M${k.x + 65} ${k.y + 120} V${k.y + 80}" stroke="#14213d" stroke-width="2"/>
           <text x="${k.x + 45}" y="${k.y - 6}" class="nom" text-anchor="middle">${k.nom}</text></g>`;
       }
+      if (k.type === 'poussoir') {
+        const on = etats[k.id];
+        return `<g class="inter" data-k="${k.id}" tabindex="0" role="button" aria-label="${k.nom}, appuyer">
+          <rect x="${k.x - 5}" y="${k.y + 20}" width="90" height="110" rx="10" class="boitier"/>
+          <path d="M${k.x + 20} ${k.y + 120}V${k.y + 80}M${k.x + 60} ${k.y + 120}V${k.y + 80}" stroke="#14213d" stroke-width="2"/>
+          <path d="M${k.x + 14} ${k.y + (on ? 80 : 66)}H${k.x + 66}M${k.x + 40} ${k.y + (on ? 80 : 66)}V${k.y + (on ? 52 : 38)}M${k.x + 30} ${k.y + (on ? 52 : 38)}H${k.x + 50}" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+          <text x="${k.x + 40}" y="${k.y + 12}" class="nom" text-anchor="middle">${k.nom}</text></g>`;
+      }
+      if (k.type === 'telerupteur') {
+        const on = etats[k.id], bob = sim.bobines[k.id];
+        return `<g><rect x="${k.x - 10}" y="${k.y + 20}" width="130" height="110" rx="10" class="boitier"/>
+          <rect x="${k.x}" y="${k.y + 45}" width="40" height="30" fill="${bob ? '#ffe680' : 'none'}" stroke="#14213d" stroke-width="3"/>
+          <path d="M${k.x + 5} ${k.y + 120}V${k.y + 75}M${k.x + 35} ${k.y + 120}V${k.y + 75}M${k.x + 75} ${k.y + 120}V${k.y + 90}M${k.x + 105} ${k.y + 120}V${k.y + 60}" stroke="#14213d" stroke-width="2"/>
+          <line x1="${k.x + 75}" y1="${k.y + 90}" x2="${on ? k.x + 105 : k.x + 98}" y2="${on ? k.y + 60 : k.y + 48}" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+          <path d="M${k.x + 75} ${k.y + 75}L${k.x + 40} ${k.y + 60}" stroke="#14213d" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="${k.x + 55}" y="${k.y + 12}" class="nom" text-anchor="middle">${k.nom}</text></g>`;
+      }
       const vv = k.type === 'vv', w = vv ? 100 : 100;
       const on = etats[k.id];
       const cx = vv ? k.x + 20 : k.x + 30;
@@ -200,7 +269,7 @@ window.ACTIVITES.cablage = (el, opts) => {
     };
     const fl = fils.map((w, i) => `<path d="${tracer(w)}" stroke="${COULEURS.find(c => c.id === w.c).c}" class="fil" data-i="${i}"/>`).join('');
     const bo = bornes.map(b => `<text x="${b.x}" y="${b.y - 17}" class="lettre" text-anchor="middle">${b.id.split('.')[1]}</text><circle cx="${b.x}" cy="${b.y}" r="13" class="borne${choisie === b.id ? ' choisie' : ''}" data-b="${b.id}" tabindex="0" role="button" aria-label="${b.nom}"><title>${b.nom}</title></circle>`).join('');
-    svg.innerHTML = comp + fl + bo + (sim.cc ? `<text x="300" y="332" text-anchor="middle" class="alerte">Court-circuit !</text>` : '');
+    svg.innerHTML = comp + fl + bo + (sim.cc ? `<text x="${(cfg.largeur || 600) / 2}" y="332" text-anchor="middle" class="alerte">Court-circuit !</text>` : '');
   };
 
   svg.addEventListener('click', e => {
@@ -215,6 +284,14 @@ window.ACTIVITES.cablage = (el, opts) => {
         choisie = null;
       }
     } else if (t.dataset.i) fils.splice(+t.dataset.i, 1);
+    else if (t.dataset.k && cfg.composants.find(k => k.id === t.dataset.k).type === 'poussoir') {
+      const p = t.dataset.k;
+      etats[p] = true;
+      const r = simuler(cfg, fils, etats);
+      const tl = cfg.composants.find(k => k.type === 'telerupteur');
+      if (tl && r.bobines[tl.id]) etats[tl.id] = !etats[tl.id];
+      setTimeout(() => { etats[p] = false; dessiner(); }, 250);
+    }
     else if (t.dataset.k) etats[t.dataset.k] = !etats[t.dataset.k];
     retour.textContent = '';
     dessiner();
@@ -229,10 +306,12 @@ window.ACTIVITES.cablage = (el, opts) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'effacer') { fils = []; choisie = null; retour.textContent = ''; }
     if (a === 'solution') {
-      fils = opts.schema === 'va-et-vient'
+      fils = opts.schema === 'telerupteur'
+        ? [{ a: 'tab.L', b: 'P1.1', c: 'rouge' }, { a: 'P1.1', b: 'P2.1', c: 'rouge' }, { a: 'P2.1', b: 'P3.1', c: 'rouge' }, { a: 'P1.2', b: 'P2.2', c: 'orange' }, { a: 'P2.2', b: 'P3.2', c: 'orange' }, { a: 'P3.2', b: 'TL.A1', c: 'orange' }, { a: 'TL.A2', b: 'tab.N', c: 'bleu' }, { a: 'tab.L', b: 'TL.1', c: 'rouge' }, { a: 'TL.2', b: 'H1.a', c: 'violet' }, { a: 'H1.b', b: 'tab.N', c: 'bleu' }]
+        : opts.schema === 'va-et-vient'
         ? [{ a: 'tab.L', b: 'S1.C', c: 'rouge' }, { a: 'S1.1', b: 'S2.1', c: 'orange' }, { a: 'S1.2', b: 'S2.2', c: 'orange' }, { a: 'S2.C', b: 'H1.a', c: 'violet' }, { a: 'H1.b', b: 'tab.N', c: 'bleu' }]
         : [{ a: 'tab.L', b: 'S1.1', c: 'rouge' }, { a: 'S1.2', b: 'H1.a', c: 'violet' }, { a: 'H1.b', b: 'tab.N', c: 'bleu' }];
-      retour.className = 'retour'; retour.textContent = 'Voici une solution. Actionne les interrupteurs pour la tester.';
+      retour.className = 'retour'; retour.textContent = opts.schema === 'telerupteur' ? 'Voici une solution : les poussoirs sont en parallèle. Appuie sur chacun pour tester.' : 'Voici une solution. Actionne les interrupteurs pour la tester.';
     }
     if (a === 'verif') {
       const r = verifier(cfg, fils);
@@ -470,4 +549,134 @@ window.ACTIVITES.automaintien = el => {
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const boucle = () => { if (!el.isConnected) return; if (km && !reduit) { angle = (angle + 12) % 360; dessiner(); } requestAnimationFrame(boucle); };
   maj(); boucle();
+};
+
+// ---------------------------------------------------------------------------
+// Inversion du sens de marche : KM1 (avant), KM2 (arrière), avec ou sans verrouillage.
+// ---------------------------------------------------------------------------
+window.ACTIVITES.inversion = el => {
+  let km1 = false, km2 = false, verrou = true, cc = false, angle = 0;
+  el.innerHTML = `
+    <h3 style="margin:0 0 4px">Pilote le moteur dans les deux sens</h3>
+    <p style="margin:0 0 10px">Démarre en avant, puis appuie sur Arrière sans passer par Arrêt. Recommence en retirant le verrouillage.</p>
+    <svg viewBox="0 0 600 260" class="automaintien" role="img" aria-label="Deux contacteurs et un moteur"></svg>
+    <div class="actions">
+      <button class="btn" data-b="av" style="background:#2a9d5c;color:#fff">Avant (S2)</button>
+      <button class="btn" data-b="ar" style="background:#1f6fd6;color:#fff">Arrière (S3)</button>
+      <button class="btn" data-b="stop" style="background:#d64545;color:#fff">Arrêt (S1)</button>
+      <button class="btn second" data-b="verrou" aria-pressed="true">Verrouillage : présent</button>
+    </div>
+    <p class="retour ok" aria-live="polite"></p>`;
+  const svg = el.querySelector('svg'), ret = el.querySelector('.retour');
+  const msg = t => { ret.className = 'retour ' + (cc ? 'ko' : 'ok'); ret.textContent = t; };
+  const dessiner = () => {
+    const ph = ['L1', 'L2', 'L3'], col = ['#8b5a2b', '#222', '#888'];
+    const contact = (x, on, c) => `<path d="M${x} 70V95" stroke="${c}" stroke-width="3"/><path d="M${x} 95L${x + (on ? 0 : 12)} 118" stroke="${c}" stroke-width="3"/><path d="M${x} 120V140" stroke="${c}" stroke-width="3"/>`;
+    let h = `<text x="20" y="20" class="t">Puissance</text>`;
+    ph.forEach((p, i) => { h += `<text x="${70 + i * 40}" y="48" class="p" text-anchor="middle">${p}</text><path d="M${70 + i * 40} 55V70M${70 + i * 40} 62H${300 + i * 40}V70" stroke="${col[i]}" stroke-width="3"/>`; });
+    [0, 1, 2].forEach(i => { h += contact(70 + i * 40, km1, col[i]); });
+    [0, 1, 2].forEach(i => { h += contact(300 + i * 40, km2, col[[1, 0, 2][i]]); });
+    h += `<text x="110" y="165" class="p" text-anchor="middle">KM1 avant</text><text x="340" y="165" class="p" text-anchor="middle">KM2 arrière (L1 et L2 permutées)</text>`;
+    h += `<path d="M70 140V185H190M110 140V195H200M150 140V205H210M300 140V185H190M340 140V195H200M380 140V205H210" stroke="currentColor" stroke-width="2"/>`;
+    h += `<g transform="translate(240 215)"><circle r="30" fill="none" stroke="currentColor" stroke-width="3"/><g transform="rotate(${angle})">${[0, 120, 240].map(a => `<path d="M0 0L0 -22" stroke-width="6" stroke-linecap="round" transform="rotate(${a})" class="pale"/>`).join('')}</g></g>`;
+    h += `<text x="290" y="222" class="t">${cc ? '' : km1 ? 'Sens avant ⟳' : km2 ? 'Sens arrière ⟲' : 'Arrêté'}</text>`;
+    if (verrou) h += `<text x="470" y="100" class="p">Verrouillage</text><text x="470" y="116" class="p">KM1 ⟷ KM2</text><path d="M200 105H290" stroke="#f2b705" stroke-width="3" stroke-dasharray="6 4"/>`;
+    if (cc) h += `<rect x="150" y="80" width="300" height="60" rx="10" fill="#d64545"/><text x="300" y="117" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">COURT-CIRCUIT L1-L2 !</text>`;
+    svg.innerHTML = h;
+  };
+  el.querySelector('.actions').addEventListener('click', e => {
+    const b = e.target.closest('[data-b]')?.dataset.b; if (!b) return;
+    if (b === 'verrou') {
+      verrou = !verrou;
+      e.target.setAttribute('aria-pressed', verrou);
+      e.target.textContent = `Verrouillage : ${verrou ? 'présent' : 'retiré'}`;
+      msg(verrou ? 'Verrouillage remis : un contact NF de chaque contacteur coupe la bobine de l\'autre.' : 'Attention, plus rien n\'empêche KM1 et KM2 de coller ensemble.');
+    } else if (b === 'stop') {
+      km1 = km2 = cc = false;
+      msg('Arrêt : les deux bobines sont coupées, le moteur s\'arrête. Tu peux repartir dans l\'autre sens.');
+    } else if (cc) {
+      msg('Les fusibles ont fondu ! Appuie sur Arrêt pour remettre à zéro.');
+    } else if (b === 'av' || b === 'ar') {
+      const moi = b === 'av', autre = moi ? km2 : km1;
+      if (autre && verrou) msg(`Rien ne se passe : le contact NF de ${moi ? 'KM2' : 'KM1'} ouvre le circuit de la bobine ${moi ? 'KM1' : 'KM2'}. Il faut d'abord appuyer sur Arrêt.`);
+      else {
+        if (moi) km1 = true; else km2 = true;
+        if (km1 && km2) { cc = true; msg('KM1 et KM2 sont collés en même temps : L1 et L2 se retrouvent reliées directement. C\'est le court-circuit que le verrouillage évite.'); }
+        else msg(moi ? 'KM1 colle : le moteur tourne en avant.' : 'KM2 colle : deux phases sont permutées, le moteur tourne en arrière.');
+      }
+    }
+    dessiner();
+  });
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const boucle = () => {
+    if (!el.isConnected) return;
+    if (!cc && (km1 || km2) && !reduit) { angle = (angle + (km1 ? 10 : -10) + 360) % 360; dessiner(); }
+    requestAnimationFrame(boucle);
+  };
+  msg('Moteur arrêté.'); dessiner(); boucle();
+};
+
+// ---------------------------------------------------------------------------
+// Tableau à remplir : répartir les circuits sous les bons interrupteurs différentiels.
+// ---------------------------------------------------------------------------
+window.ACTIVITES.tableau = el => {
+  const CIRC = [
+    { id: 'pl', nom: 'Plaque de cuisson 32 A', type: 'A' },
+    { id: 'll', nom: 'Lave-linge 20 A', type: 'A' },
+    { id: 'co', nom: 'Congélateur 20 A', type: 'F' },
+    { id: 'e1', nom: 'Éclairage jour 10 A', ecl: true },
+    { id: 'e2', nom: 'Éclairage nuit 10 A', ecl: true },
+    { id: 'p1', nom: 'Prises séjour 20 A' },
+    { id: 'p2', nom: 'Prises chambres 16 A' },
+    { id: 'ce', nom: 'Chauffe-eau 20 A' },
+    { id: 'fo', nom: 'Four 20 A' },
+    { id: 'lv', nom: 'Lave-vaisselle 20 A' },
+    { id: 'ch', nom: 'Chauffage 16 A' }
+  ];
+  const RANGS = [
+    { id: 'r1', nom: 'Rangée 1 · ID 40 A type A' },
+    { id: 'r2', nom: 'Rangée 2 · ID 40 A type AC' },
+    { id: 'r3', nom: 'Rangée 3 · ID 40 A type AC' },
+    { id: 'r4', nom: 'Rangée 4 · ID 40 A type F' }
+  ];
+  const typeDe = r => r.nom.split('type ')[1];
+  let place = {}, choisi = null, verif = null;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const controler = () => {
+    const pb = [];
+    const libres = CIRC.filter(c => !place[c.id]);
+    if (libres.length) pb.push(`Il reste ${libres.length} circuit${libres.length > 1 ? 's' : ''} à placer.`);
+    CIRC.forEach(c => {
+      const r = RANGS.find(x => x.id === place[c.id]); if (!r) return;
+      if (c.type && typeDe(r) !== c.type) pb.push(`${c.nom} doit être derrière un différentiel type ${c.type}.`);
+    });
+    RANGS.forEach(r => { const n = CIRC.filter(c => place[c.id] === r.id).length; if (n > 8) pb.push(`${r.nom} : ${n} circuits, c'est plus que 8.`); });
+    const e = CIRC.filter(c => c.ecl).map(c => place[c.id]);
+    if (e[0] && e[0] === e[1]) pb.push("Les deux circuits d'éclairage sont sous le même différentiel : au moindre défaut, tout le logement est dans le noir.");
+    return pb;
+  };
+  const rendu = () => {
+    el.innerHTML = `
+      <h3 style="margin:0 0 4px">Remplis le tableau</h3>
+      <p class="aide" style="margin:0 0 10px">Touche un circuit, puis la rangée où tu veux le placer. Touche un circuit placé pour le reprendre.</p>
+      <div class="bac">${CIRC.filter(c => !place[c.id]).map(c => `<button class="module${choisi === c.id ? ' choisi' : ''}" data-c="${c.id}">${esc(c.nom)}</button>`).join('') || '<span class="aide">Tous les circuits sont placés.</span>'}</div>
+      <div class="coffret">${RANGS.map(r => `
+        <div class="rangee" data-r="${r.id}" role="button" tabindex="0" aria-label="Placer dans ${esc(r.nom)}">
+          <div class="id">${esc(r.nom)}</div>
+          <div class="mods">${CIRC.filter(c => place[c.id] === r.id).map(c => `<button class="module place${choisi === c.id ? ' choisi' : ''}" data-c="${c.id}">${esc(c.nom)}</button>`).join('')}</div>
+        </div>`).join('')}</div>
+      <div class="actions"><button class="btn" data-a="verif">Vérifier mon tableau</button><button class="btn second" data-a="raz">Tout reprendre</button></div>
+      <div class="retour${verif ? (verif.length ? ' ko' : ' ok') : ''}" aria-live="polite">${verif ? (verif.length ? verif.map(esc).join('<br>') : '<b>Tableau conforme, bravo !</b> Types de différentiels respectés, éclairage réparti, 8 circuits au plus par rangée.') : ''}</div>`;
+  };
+  el.addEventListener('click', e => {
+    const m = e.target.closest('[data-c]'), r = e.target.closest('[data-r]'), a = e.target.closest('[data-a]');
+    if (r && choisi && (!m || m.dataset.c !== choisi)) { place[choisi] = r.dataset.r; choisi = null; verif = null; }
+    else if (m) { choisi = m.dataset.c; if (place[choisi]) delete place[choisi]; verif = null; }
+    else if (a?.dataset.a === 'verif') verif = controler();
+    else if (a?.dataset.a === 'raz') { place = {}; choisi = null; verif = null; }
+    else return;
+    rendu();
+  });
+  el.addEventListener('keydown', e => { const r = e.target.closest('[data-r]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
+  rendu();
 };

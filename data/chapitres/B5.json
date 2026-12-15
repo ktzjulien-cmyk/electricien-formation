@@ -1,37 +1,148 @@
 {
-  "id": "B5",
-  "titre": "Télérupteur, minuterie, variateur",
-  "cours": [
-    { "type": "titre", "texte": "Commander depuis 3 points ou plus" },
-    { "type": "texte", "texte": "Au-delà de deux points de commande, le va-et-vient ne suffit plus. On utilise des boutons poussoirs reliés à un télérupteur placé dans le tableau. Chaque appui sur un poussoir envoie une impulsion : le télérupteur change d'état (allumé, puis éteint, puis allumé…)." },
-    { "type": "symboles", "items": [
-      { "symbole": "poussoir", "nom": "Bouton poussoir" },
-      { "symbole": "telerupteur", "nom": "Télérupteur" },
-      { "symbole": "lampe", "nom": "Lampe" }
-    ] },
-    { "type": "liste", "items": [
-      "Circuit de commande : la phase passe par tous les poussoirs, montés en parallèle, puis va à la bobine du télérupteur (A1-A2).",
-      "Circuit de puissance : la phase passe par le contact du télérupteur, puis va aux lampes.",
-      "On peut ajouter autant de poussoirs qu'on veut, il suffit de les mettre en parallèle."
-    ] },
-    { "type": "titre", "texte": "La minuterie" },
-    { "type": "texte", "texte": "Elle se câble comme un télérupteur, mais la lumière s'éteint toute seule après un temps réglé (de 30 secondes à quelques minutes). On l'utilise dans les escaliers et les parties communes." },
-    { "type": "titre", "texte": "Le variateur" },
-    { "type": "texte", "texte": "Il remplace un interrupteur et permet de régler la luminosité. Attention : il faut des ampoules compatibles « dimmables », et ne pas dépasser la puissance maximale du variateur." },
-    { "type": "activite", "activite": "association", "titre": "Quel appareil pour quelle situation ?", "paires": [
-      { "g": "Couloir avec 4 portes", "d": "Télérupteur et 4 poussoirs" },
-      { "g": "Cage d'escalier d'immeuble", "d": "Minuterie" },
-      { "g": "Chambre avec un lit et une porte", "d": "Va-et-vient" },
-      { "g": "Ambiance réglable dans le séjour", "d": "Variateur" },
-      { "g": "Cellier avec une seule porte", "d": "Simple allumage" }
-    ] },
-    { "type": "astuce", "texte": "Un télérupteur qui « claque » sans arrêt ? Un poussoir est souvent bloqué enfoncé ou encrassé. Débranche les poussoirs un par un pour trouver le coupable." }
-  ],
-  "quiz": [
-    { "question": "Comment monte-t-on plusieurs poussoirs qui commandent le même télérupteur ?", "choix": ["En série", "En parallèle", "En étoile", "En triangle"], "bonne": 1, "explication": "En parallèle : n'importe lequel suffit à envoyer l'impulsion." },
-    { "question": "Que fait le télérupteur à chaque impulsion ?", "choix": ["Il allume pendant 3 minutes", "Il change d'état", "Il fait varier la lumière", "Il coupe le disjoncteur"], "bonne": 1, "explication": "Il bascule : allumé, éteint, allumé…" },
-    { "question": "Où installe-t-on en général le télérupteur ?", "choix": ["Dans la boîte du poussoir", "Dans le tableau électrique", "Au plafond", "Dans le compteur"], "bonne": 1, "explication": "C'est un appareil modulaire, posé sur rail dans le tableau." },
-    { "question": "Quelle différence entre minuterie et télérupteur ?", "choix": ["Aucune", "La minuterie éteint toute seule après un temps", "La minuterie n'a pas de poussoir", "Le télérupteur s'éteint tout seul"], "bonne": 1, "explication": "La minuterie coupe automatiquement après la temporisation." },
-    { "question": "Quelle condition pour utiliser un variateur ?", "choix": ["Des ampoules dimmables", "Un câble de 2,5 mm²", "Un différentiel type A", "Un télérupteur"], "bonne": 0, "explication": "Les ampoules doivent être compatibles avec la variation." }
-  ]
+ "id": "B5",
+ "titre": "Télérupteur, minuterie, variateur",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Commander depuis 3 points ou plus"
+  },
+  {
+   "type": "texte",
+   "texte": "Au-delà de deux points de commande, le va-et-vient ne suffit plus. On utilise des boutons poussoirs reliés à un télérupteur placé dans le tableau. Chaque appui sur un poussoir envoie une impulsion : le télérupteur change d'état (allumé, puis éteint, puis allumé…)."
+  },
+  {
+   "type": "symboles",
+   "items": [
+    {
+     "symbole": "poussoir",
+     "nom": "Bouton poussoir"
+    },
+    {
+     "symbole": "telerupteur",
+     "nom": "Télérupteur"
+    },
+    {
+     "symbole": "lampe",
+     "nom": "Lampe"
+    }
+   ]
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Circuit de commande : la phase passe par tous les poussoirs, montés en parallèle, puis va à la bobine du télérupteur (A1-A2).",
+    "Circuit de puissance : la phase passe par le contact du télérupteur, puis va aux lampes.",
+    "On peut ajouter autant de poussoirs qu'on veut, il suffit de les mettre en parallèle."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "cablage",
+   "schema": "telerupteur"
+  },
+  {
+   "type": "titre",
+   "texte": "La minuterie"
+  },
+  {
+   "type": "texte",
+   "texte": "Elle se câble comme un télérupteur, mais la lumière s'éteint toute seule après un temps réglé (de 30 secondes à quelques minutes). On l'utilise dans les escaliers et les parties communes."
+  },
+  {
+   "type": "titre",
+   "texte": "Le variateur"
+  },
+  {
+   "type": "texte",
+   "texte": "Il remplace un interrupteur et permet de régler la luminosité. Attention : il faut des ampoules compatibles « dimmables », et ne pas dépasser la puissance maximale du variateur."
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Quel appareil pour quelle situation ?",
+   "paires": [
+    {
+     "g": "Couloir avec 4 portes",
+     "d": "Télérupteur et 4 poussoirs"
+    },
+    {
+     "g": "Cage d'escalier d'immeuble",
+     "d": "Minuterie"
+    },
+    {
+     "g": "Chambre avec un lit et une porte",
+     "d": "Va-et-vient"
+    },
+    {
+     "g": "Ambiance réglable dans le séjour",
+     "d": "Variateur"
+    },
+    {
+     "g": "Cellier avec une seule porte",
+     "d": "Simple allumage"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Un télérupteur qui « claque » sans arrêt ? Un poussoir est souvent bloqué enfoncé ou encrassé. Débranche les poussoirs un par un pour trouver le coupable."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Comment monte-t-on plusieurs poussoirs qui commandent le même télérupteur ?",
+   "choix": [
+    "En série",
+    "En parallèle",
+    "En étoile",
+    "En triangle"
+   ],
+   "bonne": 1,
+   "explication": "En parallèle : n'importe lequel suffit à envoyer l'impulsion."
+  },
+  {
+   "question": "Que fait le télérupteur à chaque impulsion ?",
+   "choix": [
+    "Il allume pendant 3 minutes",
+    "Il change d'état",
+    "Il fait varier la lumière",
+    "Il coupe le disjoncteur"
+   ],
+   "bonne": 1,
+   "explication": "Il bascule : allumé, éteint, allumé…"
+  },
+  {
+   "question": "Où installe-t-on en général le télérupteur ?",
+   "choix": [
+    "Dans la boîte du poussoir",
+    "Dans le tableau électrique",
+    "Au plafond",
+    "Dans le compteur"
+   ],
+   "bonne": 1,
+   "explication": "C'est un appareil modulaire, posé sur rail dans le tableau."
+  },
+  {
+   "question": "Quelle différence entre minuterie et télérupteur ?",
+   "choix": [
+    "Aucune",
+    "La minuterie éteint toute seule après un temps",
+    "La minuterie n'a pas de poussoir",
+    "Le télérupteur s'éteint tout seul"
+   ],
+   "bonne": 1,
+   "explication": "La minuterie coupe automatiquement après la temporisation."
+  },
+  {
+   "question": "Quelle condition pour utiliser un variateur ?",
+   "choix": [
+    "Des ampoules dimmables",
+    "Un câble de 2,5 mm²",
+    "Un différentiel type A",
+    "Un télérupteur"
+   ],
+   "bonne": 0,
+   "explication": "Les ampoules doivent être compatibles avec la variation."
+  }
+ ]
 }

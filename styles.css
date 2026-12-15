@@ -134,3 +134,12 @@ svg.automaintien{width:100%;height:auto;background:light-dark(#fbfaf6,#111a2e);b
 .automaintien .pale{stroke:var(--ink)}
 #am-marche,#am-arret{touch-action:none;user-select:none;-webkit-user-select:none}
 .automaintien path{fill:none}
+.bac{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;border:2px dashed var(--ligne);border-radius:12px;margin-bottom:12px}
+.module{min-height:44px;padding:6px 10px;border-radius:8px;border:2px solid #14213d;background:#fff;color:#14213d;font-size:14px;font-weight:600}
+.module.choisi{border-color:var(--jaune);box-shadow:0 0 0 3px var(--jaune)}
+.coffret{display:grid;gap:10px;background:light-dark(#e9e6de,#1d2945);padding:12px;border-radius:14px}
+.rangee{background:light-dark(#fff,#18223a);border:2px solid var(--ligne);border-radius:10px;padding:8px;cursor:pointer;min-height:70px}
+.rangee:hover,.rangee:focus{border-color:var(--jaune);outline:none}
+.rangee .id{font-size:13px;font-weight:700;color:var(--doux);margin-bottom:6px}
+.rangee .mods{display:flex;flex-wrap:wrap;gap:6px}
+.module.place{font-size:13px;min-height:40px}

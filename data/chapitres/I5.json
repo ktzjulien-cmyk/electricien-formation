@@ -28,6 +28,10 @@
   },
   {
    "type": "activite",
+   "activite": "inversion"
+  },
+  {
+   "type": "activite",
    "activite": "association",
    "titre": "Vrai rôle de chaque élément",
    "paires": [
