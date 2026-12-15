@@ -64,7 +64,7 @@ async function chapitre(id) {
       case 'formule': return `<div class="formule">${esc(b.texte)}</div>`;
       case 'astuce': return `<p class="astuce">${esc(b.texte)}</p>`;
       case 'image': return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" style="max-width:100%;border-radius:10px"><figcaption>${esc(b.legende || '')}</figcaption></figure>`;
-      case 'activite': return `<div class="boite" data-activite="${esc(b.activite)}" id="act-${i}"></div>`;
+      case 'activite': return `<div class="boite" data-activite="${esc(b.activite)}" data-bloc="${i}"></div>`;
       default: return `<p>${esc(b.texte)}</p>`;
     }
   }).join('');
@@ -80,7 +80,7 @@ async function chapitre(id) {
     </article>`;
   vue.querySelectorAll('[data-activite]').forEach(el => {
     const f = window.ACTIVITES?.[el.dataset.activite];
-    if (f) f(el); else el.textContent = 'Activité à venir.';
+    if (f) f(el, ch.cours[+el.dataset.bloc] || {}); else el.textContent = 'Activité à venir.';
   });
 }
 

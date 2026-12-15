@@ -75,3 +75,31 @@ main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
 .ohm .res{font-size:22px;font-weight:700;margin-top:8px}
 .ohm svg{width:100%;height:auto;max-height:240px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Schéma à câbler */
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.palette button{min-height:40px;padding:6px 12px 6px 30px;border-radius:99px;border:2px solid var(--ligne);background:var(--panneau);color:var(--ink);position:relative;font-size:14px}
+.palette button::before{content:"";position:absolute;left:10px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--fc)}
+.palette button[aria-checked=true]{border-color:var(--fc);box-shadow:0 0 0 2px var(--fc) inset}
+svg.cablage{width:100%;height:auto;background:light-dark(#fbfaf6,#111a2e);border:1px solid var(--ligne);border-radius:12px;touch-action:manipulation}
+.cablage .boitier{fill:light-dark(#fff,#1d2945);stroke:var(--ink);stroke-width:2}
+.cablage .nom{font-size:14px;font-weight:700;fill:var(--ink)}
+.cablage .petit{font-size:12px;fill:var(--doux)}
+.cablage .borne{fill:#c9a227;stroke:#14213d;stroke-width:2;cursor:pointer}
+.cablage .borne:hover,.cablage .borne:focus{fill:var(--jaune);stroke-width:3;outline:none}
+.cablage .borne.choisie{fill:var(--jaune);stroke:#d62828;stroke-width:4}
+.cablage .fil{fill:none;stroke-width:5;stroke-linecap:round;cursor:pointer}
+.cablage .fil:hover{stroke-width:8}
+.cablage .inter{cursor:pointer}
+.cablage .inter:focus{outline:none}.cablage .inter:focus .boitier{stroke:var(--jaune);stroke-width:4}
+.cablage .alerte{font-size:22px;font-weight:800;fill:#d62828}
+.cablage path[stroke="#14213d"],.cablage circle[fill="#14213d"]{stroke:var(--ink)}
+.aide{font-size:14px;color:var(--doux);margin:8px 0 0}
+.retour{margin-top:12px;padding:0;border-radius:10px}
+.retour.ok{background:light-dark(#e3f4ea,#16321f);padding:12px 14px}
+.retour.ko{background:light-dark(#fbe6e6,#3a1a1a);padding:12px 14px}
+.vue3d{position:relative;width:100%;aspect-ratio:4/3;max-height:460px;border-radius:12px;overflow:hidden;background:#1b2540}
+.vue3d canvas{display:block;width:100%;height:100%;touch-action:none}
+.vue3d .leg{position:absolute;left:10px;bottom:10px;right:10px;color:#fff;font-size:14px;text-shadow:0 1px 3px #000}
+.cablage .lettre{font-size:16px;font-weight:700;fill:var(--ink)}
+.leg3d{font-weight:600;margin:8px 0 0}

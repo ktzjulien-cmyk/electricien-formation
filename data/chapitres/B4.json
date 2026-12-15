@@ -1,0 +1,63 @@
+{
+  "id": "B4",
+  "titre": "Simple allumage et va-et-vient",
+  "cours": [
+    { "type": "titre", "texte": "Le simple allumage" },
+    { "type": "texte", "texte": "C'est le montage le plus courant : un interrupteur commande une lampe depuis un seul endroit. L'interrupteur coupe toujours la phase, jamais le neutre. Ainsi, quand la lampe est éteinte, la douille n'est plus sous tension et on peut changer l'ampoule sans risque." },
+    { "type": "texte", "texte": "Le trajet : la phase part du disjoncteur 10 A du tableau, entre dans l'interrupteur, ressort par le retour lampe jusqu'à la lampe. Le neutre (bleu) va directement du tableau à la lampe." },
+    { "type": "activite", "activite": "cablage", "schema": "simple-allumage" },
+    { "type": "titre", "texte": "Le va-et-vient" },
+    { "type": "texte", "texte": "Il permet d'allumer et d'éteindre la même lampe depuis deux endroits : en haut et en bas d'un escalier, ou aux deux bouts d'un couloir. On utilise deux interrupteurs va-et-vient, qui ont chacun trois bornes." },
+    { "type": "texte", "texte": "Le commun (C) est la borne qui bascule. Les deux navettes (1 et 2) relient les deux interrupteurs entre eux. Selon la position de la touche, le commun est relié à la navette 1 ou à la navette 2." },
+    { "type": "activite", "activite": "interrupteur3d" },
+    { "type": "texte", "texte": "Le câblage : la phase arrive sur le commun du premier va-et-vient. Les deux navettes relient les navettes du premier à celles du second. Le commun du second part vers la lampe (retour lampe). Le neutre va du tableau à la lampe." },
+    { "type": "astuce", "texte": "Sur le chantier, repère toujours le commun avant de câbler : il est souvent marqué L, C ou d'une couleur différente sur le mécanisme. Une inversion commun/navette donne un va-et-vient qui ne marche que dans certaines positions." },
+    { "type": "activite", "activite": "cablage", "schema": "va-et-vient" },
+    { "type": "titre", "texte": "Les règles de la NF C 15-100 à retenir" },
+    { "type": "texte", "texte": "Un circuit d'éclairage est protégé par un disjoncteur 10 A (ou 16 A selon les cas) avec des fils de 1,5 mm². On met au maximum 8 points d'éclairage par circuit. Le neutre est toujours bleu clair, la terre vert et jaune ; la phase est de préférence rouge, marron ou noire." }
+  ],
+  "quiz": [
+    {
+      "question": "Dans un simple allumage, quel conducteur l'interrupteur doit-il couper ?",
+      "choix": ["Le neutre", "La phase", "La terre", "Peu importe"],
+      "bonne": 1,
+      "explication": "On coupe la phase pour que la lampe ne soit plus sous tension quand elle est éteinte."
+    },
+    {
+      "question": "Combien de bornes a un interrupteur va-et-vient (hors terre) ?",
+      "choix": ["2", "3", "4", "5"],
+      "bonne": 1,
+      "explication": "Un commun et deux navettes."
+    },
+    {
+      "question": "Sur quelle borne du premier va-et-vient arrive la phase ?",
+      "choix": ["La navette 1", "La navette 2", "Le commun", "N'importe laquelle"],
+      "bonne": 2,
+      "explication": "La phase arrive sur le commun du premier va-et-vient, et le commun du second part vers la lampe."
+    },
+    {
+      "question": "Combien de fils relient les deux interrupteurs va-et-vient entre eux ?",
+      "choix": ["1", "2", "3", "4"],
+      "bonne": 1,
+      "explication": "Les deux navettes."
+    },
+    {
+      "question": "Quelle est la couleur obligatoire du neutre ?",
+      "choix": ["Rouge", "Vert et jaune", "Bleu clair", "Noir"],
+      "bonne": 2,
+      "explication": "Le neutre est toujours bleu clair. Le vert et jaune est réservé à la terre."
+    },
+    {
+      "question": "Combien de points d'éclairage au maximum sur un circuit ?",
+      "choix": ["5", "8", "12", "Pas de limite"],
+      "bonne": 1,
+      "explication": "La NF C 15-100 limite à 8 points d'éclairage par circuit."
+    },
+    {
+      "question": "Un va-et-vient ne fonctionne que depuis un des deux interrupteurs. Quelle est la panne la plus probable ?",
+      "choix": ["La lampe est grillée", "Un commun et une navette sont inversés", "Le disjoncteur est trop petit", "Le neutre est mal serré"],
+      "bonne": 1,
+      "explication": "Si commun et navette sont inversés sur un interrupteur, le montage ne marche que dans certaines positions."
+    }
+  ]
+}

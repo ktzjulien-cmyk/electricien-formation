@@ -42,3 +42,211 @@ window.ACTIVITES = {
     maj();
   }
 };
+
+// ---------------------------------------------------------------------------
+// Schéma à câbler : l'élève relie les bornes avec des fils de couleur,
+// actionne les interrupteurs et voit la lampe s'allumer (ou le court-circuit).
+// ---------------------------------------------------------------------------
+window.CABLAGES = {
+  // Simple allumage : 1 interrupteur, 1 lampe.
+  'simple-allumage': {
+    titre: 'Câble un simple allumage',
+    consigne: "Relie l'arrivée du tableau, l'interrupteur et la lampe pour commander la lampe depuis un seul endroit.",
+    composants: [
+      { id: 'tab', type: 'tableau', x: 20, y: 40 },
+      { id: 'S1', type: 'inter', x: 230, y: 60, nom: 'Interrupteur' },
+      { id: 'H1', type: 'lampe', x: 470, y: 60, nom: 'Lampe' }
+    ],
+    attendu: s => s.S1
+  },
+  // Va-et-vient : 2 interrupteurs va-et-vient, 1 lampe.
+  'va-et-vient': {
+    titre: 'Câble un va-et-vient',
+    consigne: "Relie le tableau, les deux interrupteurs va-et-vient et la lampe. La lampe doit pouvoir s'allumer et s'éteindre depuis chacun des deux interrupteurs.",
+    composants: [
+      { id: 'tab', type: 'tableau', x: 20, y: 40 },
+      { id: 'S1', type: 'vv', x: 170, y: 60, nom: 'Va-et-vient 1' },
+      { id: 'S2', type: 'vv', x: 330, y: 60, nom: 'Va-et-vient 2' },
+      { id: 'H1', type: 'lampe', x: 490, y: 60, nom: 'Lampe' }
+    ],
+    attendu: s => s.S1 !== s.S2,
+    inverseOk: true // allumé ou éteint au départ : les deux sont justes
+  }
+};
+
+const COULEURS = [
+  { id: 'rouge', nom: 'Rouge (phase)', c: '#d62828' },
+  { id: 'bleu', nom: 'Bleu (neutre)', c: '#1f6fd6' },
+  { id: 'orange', nom: 'Orange (navette)', c: '#f28c28' },
+  { id: 'violet', nom: 'Violet (retour lampe)', c: '#8e44ad' },
+  { id: 'noir', nom: 'Noir', c: '#222' }
+];
+
+// Bornes de chaque composant (positions relatives) et liaisons internes.
+function bornesDe(k) {
+  const b = (id, dx, dy, nom) => ({ id: `${k.id}.${id}`, x: k.x + dx, y: k.y + dy, nom });
+  switch (k.type) {
+    case 'tableau': return [b('L', 70, 60, 'Phase (L)'), b('N', 70, 220, 'Neutre (N)')];
+    case 'inter': return [b('1', 30, 120, 'Borne 1'), b('2', 70, 120, 'Borne 2')];
+    case 'vv': return [b('C', 20, 120, 'Commun (C)'), b('1', 50, 120, 'Navette 1'), b('2', 80, 120, 'Navette 2')];
+    case 'lampe': return [b('a', 25, 120, 'Borne a'), b('b', 65, 120, 'Borne b')];
+  }
+}
+function liaisonsInternes(k, etat) {
+  if (k.type === 'inter') return etat ? [[`${k.id}.1`, `${k.id}.2`]] : [];
+  if (k.type === 'vv') return [[`${k.id}.C`, `${k.id}.${etat ? 2 : 1}`]];
+  return [];
+}
+
+// Simulation : on regroupe les bornes reliées (fils + contacts fermés).
+function simuler(cfg, fils, etats) {
+  const parent = {};
+  const f = x => (parent[x] ??= x, parent[x] === x ? x : (parent[x] = f(parent[x])));
+  const u = (a, b) => { parent[f(a)] = f(b); };
+  fils.forEach(w => u(w.a, w.b));
+  cfg.composants.forEach(k => liaisonsInternes(k, etats[k.id]).forEach(([a, b]) => u(a, b)));
+  const L = f('tab.L'), N = f('tab.N');
+  const cc = L === N;
+  const lampes = cfg.composants.filter(k => k.type === 'lampe').map(k => {
+    const a = f(`${k.id}.a`), b = f(`${k.id}.b`);
+    return { id: k.id, allumee: !cc && ((a === L && b === N) || (a === N && b === L)) };
+  });
+  return { cc, lampes };
+}
+
+function verifier(cfg, fils) {
+  const inters = cfg.composants.filter(k => k.type === 'inter' || k.type === 'vv').map(k => k.id);
+  const combos = 1 << inters.length;
+  const pb = [];
+  let direct = true, inverse = cfg.inverseOk;
+  for (let m = 0; m < combos; m++) {
+    const etats = Object.fromEntries(inters.map((id, i) => [id, !!(m >> i & 1)]));
+    const r = simuler(cfg, fils, etats);
+    if (r.cc) { pb.push("Court-circuit : la phase touche directement le neutre dans au moins une position. Au tableau, le disjoncteur aurait sauté !"); break; }
+    const on = r.lampes[0].allumee, voulu = cfg.attendu(etats);
+    if (on !== voulu) direct = false;
+    if (on !== !voulu) inverse = false;
+  }
+  if (!pb.length && !direct && !inverse) pb.push("La lampe ne réagit pas comme prévu quand on actionne les interrupteurs. Teste chaque position pour trouver où ça coince.");
+  const avert = [];
+  const coul = id => fils.filter(w => w.c === id);
+  if (fils.some(w => w.c === 'bleu' && ![w.a, w.b].some(x => x === 'tab.N' || /\.(a|b)$/.test(x)))) avert.push("Le fil bleu est réservé au neutre : ne l'utilise pas ailleurs.");
+  const neutreFil = fils.find(w => w.a === 'tab.N' || w.b === 'tab.N');
+  if (neutreFil && neutreFil.c !== 'bleu') avert.push("Le neutre se câble toujours en bleu.");
+  const phaseFil = fils.find(w => w.a === 'tab.L' || w.b === 'tab.L');
+  if (phaseFil && ['bleu', 'violet'].includes(phaseFil.c)) avert.push("Pour la phase, prends plutôt du rouge (ou marron, noir).");
+  if (!coul('bleu').length && !pb.length) avert.push("Pense à la couleur : neutre en bleu.");
+  return { ok: !pb.length, pb, avert };
+}
+
+window.ACTIVITES.cablage = (el, opts) => {
+  const cfg = window.CABLAGES[opts.schema];
+  const bornes = cfg.composants.flatMap(bornesDe);
+  const pos = Object.fromEntries(bornes.map(b => [b.id, b]));
+  const etats = Object.fromEntries(cfg.composants.map(k => [k.id, false]));
+  let fils = [], couleur = 'rouge', choisie = null;
+
+  el.innerHTML = `
+    <h3 style="margin:0 0 4px">${cfg.titre}</h3>
+    <p style="margin:0 0 10px">${cfg.consigne}</p>
+    <div class="palette" role="radiogroup" aria-label="Couleur du fil">
+      ${COULEURS.map(c => `<button role="radio" data-c="${c.id}" style="--fc:${c.c}" aria-checked="${c.id === couleur}">${c.nom}</button>`).join('')}
+    </div>
+    <svg class="cablage" viewBox="0 0 600 340" aria-label="Plan de câblage"></svg>
+    <p class="aide">Touche une borne puis une autre pour tirer un fil. Touche un fil pour le retirer. Touche un interrupteur pour le basculer.</p>
+    <div class="actions">
+      <button class="btn" data-a="verif">Vérifier mon câblage</button>
+      <button class="btn second" data-a="effacer">Tout effacer</button>
+      <button class="btn second" data-a="solution">Voir la solution</button>
+    </div>
+    <div class="retour" aria-live="polite"></div>`;
+  const svg = el.querySelector('svg');
+  const retour = el.querySelector('.retour');
+
+  const dessiner = () => {
+    const sim = simuler(cfg, fils, etats);
+    const allumee = id => sim.lampes.find(l => l.id === id)?.allumee;
+    const comp = cfg.composants.map(k => {
+      if (k.type === 'tableau') return `
+        <g><rect x="${k.x}" y="${k.y}" width="90" height="250" rx="10" class="boitier"/>
+        <text x="${k.x + 45}" y="${k.y + 24}" class="nom" text-anchor="middle">Tableau</text>
+        <text x="${k.x + 45}" y="${k.y + 40}" class="petit" text-anchor="middle">disj. 10 A</text>
+</g>`;
+      if (k.type === 'lampe') {
+        const on = allumee(k.id);
+        return `<g><circle cx="${k.x + 45}" cy="${k.y + 50}" r="${on ? 46 : 0}" fill="#f2b705" opacity=".35" class="halo"/>
+          <circle cx="${k.x + 45}" cy="${k.y + 50}" r="26" fill="${on ? '#ffe680' : '#fff'}" stroke="#14213d" stroke-width="3"/>
+          <path d="M${k.x + 27} ${k.y + 32} l36 36 M${k.x + 63} ${k.y + 32} l-36 36" stroke="#14213d" stroke-width="3"/>
+          <path d="M${k.x + 25} ${k.y + 120} V${k.y + 80} M${k.x + 65} ${k.y + 120} V${k.y + 80}" stroke="#14213d" stroke-width="2"/>
+          <text x="${k.x + 45}" y="${k.y - 6}" class="nom" text-anchor="middle">${k.nom}</text></g>`;
+      }
+      const vv = k.type === 'vv', w = vv ? 100 : 100;
+      const on = etats[k.id];
+      const cx = vv ? k.x + 20 : k.x + 30;
+      const cible = vv ? k.x + (on ? 80 : 50) : k.x + 70;
+      const levier = vv || on
+        ? `<line x1="${cx}" y1="${k.y + 95}" x2="${cible}" y2="${k.y + 60}" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>`
+        : `<line x1="${cx}" y1="${k.y + 95}" x2="${k.x + 58}" y2="${k.y + 45}" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>`;
+      const plots = (vv ? [20, 50, 80] : [30, 70]).map(d => `<path d="M${k.x + d} ${k.y + 120} V${k.y + (d === (vv ? 20 : 30) ? 95 : 60)}" stroke="#14213d" stroke-width="2"/><circle cx="${k.x + d}" cy="${k.y + (d === (vv ? 20 : 30) ? 95 : 60)}" r="4" fill="#14213d"/>`).join('');
+      return `<g class="inter" data-k="${k.id}" tabindex="0" role="switch" aria-checked="${on}" aria-label="${k.nom}">
+        <rect x="${k.x - 10}" y="${k.y + 20}" width="${w + 10}" height="110" rx="10" class="boitier"/>
+        ${plots}${levier}
+        <text x="${k.x + 45}" y="${k.y + 12}" class="nom" text-anchor="middle">${k.nom}</text></g>`;
+    }).join('');
+    const tracer = w => {
+      const a = pos[w.a], b = pos[w.b];
+      const bas = Math.max(a.y, b.y) + 40 + (fils.indexOf(w) % 4) * 12;
+      return `M${a.x} ${a.y} C${a.x} ${bas} ${b.x} ${bas} ${b.x} ${b.y}`;
+    };
+    const fl = fils.map((w, i) => `<path d="${tracer(w)}" stroke="${COULEURS.find(c => c.id === w.c).c}" class="fil" data-i="${i}"/>`).join('');
+    const bo = bornes.map(b => `<text x="${b.x}" y="${b.y - 17}" class="lettre" text-anchor="middle">${b.id.split('.')[1]}</text><circle cx="${b.x}" cy="${b.y}" r="13" class="borne${choisie === b.id ? ' choisie' : ''}" data-b="${b.id}" tabindex="0" role="button" aria-label="${b.nom}"><title>${b.nom}</title></circle>`).join('');
+    svg.innerHTML = comp + fl + bo + (sim.cc ? `<text x="300" y="332" text-anchor="middle" class="alerte">Court-circuit !</text>` : '');
+  };
+
+  svg.addEventListener('click', e => {
+    const t = e.target.closest('[data-b],[data-i],[data-k]');
+    if (!t) return;
+    if (t.dataset.b) {
+      const id = t.dataset.b;
+      if (!choisie) choisie = id;
+      else if (choisie === id) choisie = null;
+      else {
+        if (!fils.some(w => (w.a === choisie && w.b === id) || (w.a === id && w.b === choisie))) fils.push({ a: choisie, b: id, c: couleur });
+        choisie = null;
+      }
+    } else if (t.dataset.i) fils.splice(+t.dataset.i, 1);
+    else if (t.dataset.k) etats[t.dataset.k] = !etats[t.dataset.k];
+    retour.textContent = '';
+    dessiner();
+  });
+  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+  el.querySelector('.palette').addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    couleur = b.dataset.c;
+    el.querySelectorAll('.palette button').forEach(x => x.setAttribute('aria-checked', x === b));
+  });
+  el.querySelector('.actions').addEventListener('click', e => {
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'effacer') { fils = []; choisie = null; retour.textContent = ''; }
+    if (a === 'solution') {
+      fils = opts.schema === 'va-et-vient'
+        ? [{ a: 'tab.L', b: 'S1.C', c: 'rouge' }, { a: 'S1.1', b: 'S2.1', c: 'orange' }, { a: 'S1.2', b: 'S2.2', c: 'orange' }, { a: 'S2.C', b: 'H1.a', c: 'violet' }, { a: 'H1.b', b: 'tab.N', c: 'bleu' }]
+        : [{ a: 'tab.L', b: 'S1.1', c: 'rouge' }, { a: 'S1.2', b: 'H1.a', c: 'violet' }, { a: 'H1.b', b: 'tab.N', c: 'bleu' }];
+      retour.className = 'retour'; retour.textContent = 'Voici une solution. Actionne les interrupteurs pour la tester.';
+    }
+    if (a === 'verif') {
+      const r = verifier(cfg, fils);
+      retour.className = 'retour ' + (r.ok ? 'ok' : 'ko');
+      retour.innerHTML = (r.ok ? '<b>Bravo, ça marche dans toutes les positions !</b>' : `<b>${r.pb[0]}</b>`) +
+        (r.avert.length ? `<br>${r.avert.join('<br>')}` : '');
+    }
+    dessiner();
+  });
+  dessiner();
+};
+
+// Vue 3D chargée à la demande (Three.js est inclus dans l'appli pour le hors ligne).
+window.ACTIVITES.interrupteur3d = el => {
+  el.innerHTML = '<p class="aide">Chargement de la vue 3D…</p>';
+  import('./activite3d.js').then(m => m.interrupteur(el)).catch(() => { el.innerHTML = '<p>La vue 3D ne peut pas s\'afficher sur cet appareil.</p>'; });
+};

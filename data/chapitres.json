@@ -23,7 +23,7 @@
         { "id": "B1", "titre": "Du compteur au tableau", "objectif": "Identifier branchement, AGCP, liaison à la terre" },
         { "id": "B2", "titre": "Disjoncteurs et différentiels", "objectif": "Choisir calibre, courbe, 30 mA type AC, A ou F" },
         { "id": "B3", "titre": "Circuits prises et spécialisés", "objectif": "Dimensionner section et protection" },
-        { "id": "B4", "titre": "Simple allumage et va-et-vient", "objectif": "Câbler et dépanner les deux montages" },
+        { "id": "B4", "titre": "Simple allumage et va-et-vient", "objectif": "Câbler et dépanner les deux montages", "dispo": true },
         { "id": "B5", "titre": "Télérupteur, minuterie, variateur", "objectif": "Commander un éclairage depuis 3 points ou plus" },
         { "id": "B6", "titre": "Le tableau électrique", "objectif": "Organiser rangées, peignes, repérage, réserve" },
         { "id": "B7", "titre": "Pièces d'eau et volumes", "objectif": "Appliquer les volumes 0 à 3 de la salle de bain" },

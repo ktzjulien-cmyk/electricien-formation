@@ -1,9 +1,10 @@
 // Service worker : garde l'appli et les chapitres sur l'appareil pour le hors ligne.
 // Change VERSION à chaque mise en ligne pour que les appareils récupèrent la nouvelle version.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `elec-${VERSION}`;
 const BASE = [
-  './', 'index.html', 'styles.css', 'app.js', 'activites.js', 'manifest.json',
+  './', 'index.html', 'styles.css', 'app.js', 'activites.js', 'activite3d.js',
+  'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'manifest.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/chapitres.json'
 ];
