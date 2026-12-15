@@ -1,0 +1,31 @@
+{
+  "id": "B2",
+  "titre": "Disjoncteurs et différentiels",
+  "cours": [
+    { "type": "titre", "texte": "Deux appareils, deux rôles" },
+    { "type": "texte", "texte": "Le disjoncteur protège les câbles et les appareils contre les surintensités. Le différentiel protège les personnes contre les fuites de courant. Dans un logement, il faut les deux." },
+    { "type": "activite", "activite": "defauts" },
+    { "type": "titre", "texte": "Choisir un disjoncteur" },
+    { "type": "liste", "items": [
+      "Le calibre (10, 16, 20, 32 A) dépend de la section du câble : c'est le câble qu'on protège.",
+      "La courbe : C pour l'usage courant en logement, D pour les moteurs qui ont un fort courant au démarrage, B pour les grandes longueurs de câble.",
+      "Le pouvoir de coupure (3 000, 4 500, 6 000 A) : le courant de court-circuit maximal qu'il sait couper."
+    ] },
+    { "type": "titre", "texte": "Choisir un différentiel" },
+    { "type": "liste", "items": [
+      "Sensibilité 30 mA pour tous les circuits du logement.",
+      "Type AC : circuits ordinaires (éclairage, prises, chauffage).",
+      "Type A : plaque de cuisson, lave-linge, et circuits avec électronique qui peuvent laisser passer des fuites particulières.",
+      "Type F : congélateur, pompe à chaleur, variateurs : il évite les déclenchements intempestifs.",
+      "Le calibre de l'interrupteur différentiel (25, 40, 63 A) doit couvrir la somme des circuits qu'il protège."
+    ] },
+    { "type": "astuce", "texte": "Bouton « test » : un différentiel doit déclencher quand on appuie dessus. Conseille au client de le tester tous les mois." }
+  ],
+  "quiz": [
+    { "question": "Une personne touche un fil sous tension : quel appareil la protège ?", "choix": ["Le disjoncteur 16 A", "Le différentiel 30 mA", "Le fusible", "Le compteur"], "bonne": 1, "explication": "Seul le différentiel détecte les quelques dizaines de milliampères qui traversent le corps." },
+    { "question": "Quelle partie du disjoncteur réagit à une surcharge ?", "choix": ["La partie magnétique", "La partie thermique", "Le bouton test", "Le peigne"], "bonne": 1, "explication": "Le bilame thermique chauffe progressivement et déclenche." },
+    { "question": "Quelle courbe choisir pour un moteur avec fort courant de démarrage ?", "choix": ["B", "C", "D", "Z"], "bonne": 2, "explication": "La courbe D tolère des pointes de démarrage plus fortes." },
+    { "question": "Quel type de différentiel pour la plaque de cuisson ?", "choix": ["AC", "A", "Aucun", "500 mA"], "bonne": 1, "explication": "La plaque de cuisson et le lave-linge sont sur un différentiel de type A." },
+    { "question": "Le calibre d'un disjoncteur divisionnaire se choisit d'abord selon…", "choix": ["la puissance de l'abonnement", "la section du câble", "la couleur du câble", "la marque"], "bonne": 1, "explication": "Le disjoncteur protège le câble : son calibre dépend de la section." }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "B8",
+  "titre": "Chauffage, eau chaude, heures creuses",
+  "cours": [
+    { "type": "titre", "texte": "Le chauffe-eau en heures creuses" },
+    { "type": "texte", "texte": "Avec un abonnement heures pleines / heures creuses, le chauffe-eau ne doit chauffer que pendant les heures creuses, moins chères. Le compteur envoie un signal qui commande un contacteur jour/nuit dans le tableau." },
+    { "type": "liste", "items": [
+      "Circuit de commande : le contact « heures creuses » du compteur commande la bobine du contacteur (A1-A2).",
+      "Circuit de puissance : la phase et le neutre passent par les contacts du contacteur, puis vont au chauffe-eau.",
+      "Le sélecteur du contacteur a 3 positions : Auto (suit le compteur), Marche forcée (I) et Arrêt (0).",
+      "Protection : disjoncteur 20 A et câble de 2,5 mm² pour un chauffe-eau jusqu'à 3 500 W environ."
+    ] },
+    { "type": "symboles", "items": [
+      { "symbole": "bobine", "nom": "Bobine du contacteur" },
+      { "symbole": "contact_no", "nom": "Contact ouvert au repos (NO)" },
+      { "symbole": "contact_nf", "nom": "Contact fermé au repos (NF)" }
+    ] },
+    { "type": "titre", "texte": "Le chauffage électrique" },
+    { "type": "liste", "items": [
+      "Chaque circuit de radiateurs est limité en puissance : par exemple 3 500 W sur un circuit 1,5 mm² protégé en 16 A (avec un 10 A, 2 250 W).",
+      "Le fil pilote (noir ou gris) permet de commander les radiateurs à distance : confort, éco, hors-gel, arrêt.",
+      "On ne place jamais un radiateur juste sous une prise de courant."
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Les positions du contacteur jour/nuit", "paires": [
+      { "g": "Auto", "d": "Le chauffe-eau chauffe seulement en heures creuses" },
+      { "g": "I (marche forcée)", "d": "Le chauffe-eau chauffe tout de suite" },
+      { "g": "0 (arrêt)", "d": "Le chauffe-eau ne chauffe plus du tout" }
+    ] },
+    { "type": "astuce", "texte": "Client sans eau chaude ? Vérifie d'abord la position du sélecteur : beaucoup de « pannes » sont un contacteur resté sur 0." }
+  ],
+  "quiz": [
+    { "question": "Qui commande la bobine du contacteur heures creuses ?", "choix": ["Le thermostat", "Le compteur", "Le disjoncteur", "Un poussoir"], "bonne": 1, "explication": "Le contact « heures creuses » du compteur commande la bobine." },
+    { "question": "Quelle protection pour un chauffe-eau de 3 000 W ?", "choix": ["10 A et 1,5 mm²", "16 A et 1,5 mm²", "20 A et 2,5 mm²", "32 A et 6 mm²"], "bonne": 2, "explication": "Circuit spécialisé 20 A en 2,5 mm²." },
+    { "question": "Que fait la position « I » du contacteur ?", "choix": ["Arrêt", "Automatique", "Marche forcée", "Hors-gel"], "bonne": 2, "explication": "« I » force le chauffe-eau à chauffer immédiatement." },
+    { "question": "À quoi sert le fil pilote ?", "choix": ["À relier la terre", "À commander les modes des radiateurs", "À alimenter le chauffe-eau", "À protéger le circuit"], "bonne": 1, "explication": "Il transmet les ordres confort, éco, hors-gel, arrêt." },
+    { "question": "Un contact NF est…", "choix": ["ouvert au repos", "fermé au repos", "toujours ouvert", "réservé au neutre"], "bonne": 1, "explication": "NF = normalement fermé : il est fermé quand la bobine n'est pas alimentée." }
+  ]
+}

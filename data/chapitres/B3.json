@@ -1,0 +1,36 @@
+{
+  "id": "B3",
+  "titre": "Circuits prises et spécialisés",
+  "cours": [
+    { "type": "titre", "texte": "La règle d'or" },
+    { "type": "texte", "texte": "Chaque circuit a une section de câble, une protection et un nombre maximal de points. Si tu respectes ce trio, le câble ne chauffera jamais." },
+    { "type": "liste", "items": [
+      "Éclairage : 1,5 mm², disjoncteur 10 A (ou 16 A), 8 points au maximum.",
+      "Prises 16 A : 1,5 mm² avec disjoncteur 16 A et 8 socles au maximum, ou 2,5 mm² avec disjoncteur 20 A et 12 socles au maximum.",
+      "Lave-linge, lave-vaisselle, four, sèche-linge, chauffe-eau : 2,5 mm² et 20 A, un circuit spécialisé par appareil.",
+      "Plaque de cuisson en monophasé : 6 mm² et 32 A."
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Le bon câble pour le bon circuit", "paires": [
+      { "g": "Éclairage du séjour", "d": "1,5 mm² · 10 A" },
+      { "g": "Plaque de cuisson", "d": "6 mm² · 32 A" },
+      { "g": "Lave-linge", "d": "2,5 mm² · 20 A, circuit dédié" },
+      { "g": "10 prises de la chambre et du bureau", "d": "2,5 mm² · 20 A" },
+      { "g": "6 prises du couloir", "d": "1,5 mm² · 16 A" }
+    ] },
+    { "type": "titre", "texte": "Le nombre minimal de prises" },
+    { "type": "liste", "items": [
+      "Séjour : 1 prise par tranche de 4 m², avec 5 au minimum.",
+      "Chambre : 3 prises.",
+      "Cuisine : 6 prises, dont 4 au-dessus du plan de travail.",
+      "Une prise commandée dans les pièces principales où il n'y a pas de point lumineux au plafond."
+    ] },
+    { "type": "astuce", "texte": "Pour un séjour de 30 m² : 30 ÷ 4 = 7,5, donc 8 prises. Pense à les répartir sur les murs pour éviter les rallonges." }
+  ],
+  "quiz": [
+    { "question": "Quelle section pour un circuit de prises protégé en 20 A ?", "choix": ["1,5 mm²", "2,5 mm²", "4 mm²", "6 mm²"], "bonne": 1, "explication": "20 A = 2,5 mm² en cuivre." },
+    { "question": "Combien de socles au maximum sur un circuit 1,5 mm² en 16 A ?", "choix": ["5", "8", "12", "Sans limite"], "bonne": 1, "explication": "8 socles au maximum en 1,5 mm²." },
+    { "question": "Quelle protection pour une plaque de cuisson monophasée en 6 mm² ?", "choix": ["16 A", "20 A", "32 A", "40 A"], "bonne": 2, "explication": "Plaque de cuisson : 6 mm² et 32 A." },
+    { "question": "Combien de prises minimum dans un séjour de 24 m² ?", "choix": ["5", "6", "8", "4"], "bonne": 1, "explication": "24 ÷ 4 = 6 prises (et au moins 5)." },
+    { "question": "Le lave-vaisselle peut-il partager son circuit avec des prises ?", "choix": ["Oui", "Non, il faut un circuit spécialisé", "Oui si c'est en 2,5 mm²", "Seulement en cuisine"], "bonne": 1, "explication": "Les gros appareils ont chacun leur circuit spécialisé." }
+  ]
+}

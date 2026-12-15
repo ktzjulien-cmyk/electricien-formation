@@ -1,0 +1,32 @@
+{
+  "id": "B9",
+  "titre": "Courants faibles et VDI",
+  "cours": [
+    { "type": "titre", "texte": "Voix, données, images" },
+    { "type": "texte", "texte": "Le réseau VDI distribue le téléphone, internet et la télévision dans le logement. Tout part du coffret de communication, placé dans la GTL à côté du tableau, et rejoint des prises RJ45 dans les pièces." },
+    { "type": "liste", "items": [
+      "Une prise RJ45 au minimum dans chaque pièce principale (séjour, chambres), et 2 dans le séjour.",
+      "Câble de grade 2 TV ou 3 TV selon le logement : il transporte à la fois internet et la télévision.",
+      "Le câblage est en étoile : chaque prise a son propre câble qui revient au coffret.",
+      "Les câbles VDI ne passent pas dans les mêmes gaines que les câbles 230 V, pour éviter les perturbations."
+    ] },
+    { "type": "titre", "texte": "Câbler une prise RJ45" },
+    { "type": "texte", "texte": "Le câble contient 4 paires torsadées : bleu, orange, vert, marron, chacune avec son fil blanc rayé. On respecte le même code couleur aux deux bouts (le plus courant : T568B, indiqué sur le connecteur) et on garde les torsades jusqu'au plus près du connecteur." },
+    { "type": "activite", "activite": "association", "titre": "Code couleur T568B : quelle broche ?", "paires": [
+      { "g": "Broche 1", "d": "Blanc-orange" },
+      { "g": "Broche 2", "d": "Orange" },
+      { "g": "Broche 3", "d": "Blanc-vert" },
+      { "g": "Broche 4", "d": "Bleu" },
+      { "g": "Broche 6", "d": "Vert" },
+      { "g": "Broche 8", "d": "Marron" }
+    ] },
+    { "type": "astuce", "texte": "Un testeur RJ45 à deux boîtiers vérifie en quelques secondes que les 8 fils arrivent dans le bon ordre. Teste chaque prise avant de refermer." }
+  ],
+  "quiz": [
+    { "question": "Où se trouve le coffret de communication ?", "choix": ["Dans le séjour", "Dans la GTL", "Dans le garage", "À l'extérieur"], "bonne": 1, "explication": "Il est dans la gaine technique logement, avec le tableau." },
+    { "question": "Combien de paires dans un câble RJ45 ?", "choix": ["2", "3", "4", "8"], "bonne": 2, "explication": "4 paires torsadées, soit 8 fils." },
+    { "question": "Comment sont reliées les prises RJ45 au coffret ?", "choix": ["En série", "En étoile, un câble par prise", "En boucle", "Par le câble 230 V"], "bonne": 1, "explication": "Chaque prise a son propre câble jusqu'au coffret." },
+    { "question": "Peut-on passer un câble VDI dans la même gaine qu'un câble 230 V ?", "choix": ["Oui", "Non", "Seulement en cuisine", "Seulement s'il est blindé"], "bonne": 1, "explication": "On sépare les courants faibles et les courants forts." },
+    { "question": "En T568B, quelle couleur va sur la broche 1 ?", "choix": ["Blanc-vert", "Blanc-orange", "Bleu", "Marron"], "bonne": 1, "explication": "Broche 1 : blanc-orange, broche 2 : orange." }
+  ]
+}

@@ -20,16 +20,16 @@
       "sousTitre": "Le logement, du compteur à la remise des clés",
       "couleur": "#1f7ae0",
       "chapitres": [
-        { "id": "B1", "titre": "Du compteur au tableau", "objectif": "Identifier branchement, AGCP, liaison à la terre" },
-        { "id": "B2", "titre": "Disjoncteurs et différentiels", "objectif": "Choisir calibre, courbe, 30 mA type AC, A ou F" },
-        { "id": "B3", "titre": "Circuits prises et spécialisés", "objectif": "Dimensionner section et protection" },
+        { "id": "B1", "titre": "Du compteur au tableau", "objectif": "Identifier branchement, AGCP, liaison à la terre", "dispo": true },
+        { "id": "B2", "titre": "Disjoncteurs et différentiels", "objectif": "Choisir calibre, courbe, 30 mA type AC, A ou F", "dispo": true },
+        { "id": "B3", "titre": "Circuits prises et spécialisés", "objectif": "Dimensionner section et protection", "dispo": true },
         { "id": "B4", "titre": "Simple allumage et va-et-vient", "objectif": "Câbler et dépanner les deux montages", "dispo": true },
-        { "id": "B5", "titre": "Télérupteur, minuterie, variateur", "objectif": "Commander un éclairage depuis 3 points ou plus" },
-        { "id": "B6", "titre": "Le tableau électrique", "objectif": "Organiser rangées, peignes, repérage, réserve" },
-        { "id": "B7", "titre": "Pièces d'eau et volumes", "objectif": "Appliquer les volumes 0 à 3 de la salle de bain" },
-        { "id": "B8", "titre": "Chauffage, eau chaude, heures creuses", "objectif": "Câbler un contacteur jour/nuit" },
-        { "id": "B9", "titre": "Courants faibles et VDI", "objectif": "Câbler une prise RJ45 et un coffret de communication" },
-        { "id": "B10", "titre": "Mise en service et dépannage", "objectif": "Contrôler isolement, continuité, terre ; trouver une panne" }
+        { "id": "B5", "titre": "Télérupteur, minuterie, variateur", "objectif": "Commander un éclairage depuis 3 points ou plus", "dispo": true },
+        { "id": "B6", "titre": "Le tableau électrique", "objectif": "Organiser rangées, peignes, repérage, réserve", "dispo": true },
+        { "id": "B7", "titre": "Pièces d'eau et volumes", "objectif": "Appliquer les volumes 0 à 3 de la salle de bain", "dispo": true },
+        { "id": "B8", "titre": "Chauffage, eau chaude, heures creuses", "objectif": "Câbler un contacteur jour/nuit", "dispo": true },
+        { "id": "B9", "titre": "Courants faibles et VDI", "objectif": "Câbler une prise RJ45 et un coffret de communication", "dispo": true },
+        { "id": "B10", "titre": "Mise en service et dépannage", "objectif": "Contrôler isolement, continuité, terre ; trouver une panne", "dispo": true }
       ]
     },
     {

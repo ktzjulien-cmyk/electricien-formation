@@ -1,0 +1,42 @@
+{
+  "id": "B10",
+  "titre": "Mise en service et dépannage",
+  "cours": [
+    { "type": "titre", "texte": "Avant de mettre sous tension" },
+    { "type": "liste", "items": [
+      "Contrôle visuel : serrages, repérage, couleurs, protections adaptées aux sections.",
+      "Continuité de la terre : chaque prise et chaque masse est bien reliée à la terre (résistance très faible, de l'ordre de 2 Ω au maximum).",
+      "Isolement : au contrôleur sous 500 V, entre conducteurs et terre, au moins 1 MΩ pour un circuit 230 V.",
+      "Prise de terre : 100 Ω au maximum avec des différentiels 30 mA."
+    ] },
+    { "type": "titre", "texte": "Après la mise sous tension" },
+    { "type": "liste", "items": [
+      "Tester chaque différentiel avec son bouton test, puis avec le contrôleur (temps et courant de déclenchement).",
+      "Vérifier chaque circuit : lumières, prises (présence de la phase, du neutre et de la terre au bon endroit), appareils.",
+      "Remplir l'attestation de conformité Consuel pour un logement neuf ou une rénovation totale."
+    ] },
+    { "type": "titre", "texte": "La méthode de dépannage" },
+    { "type": "liste", "items": [
+      "1. Écouter le client : quand, comment, depuis quand ?",
+      "2. Constater soi-même le symptôme.",
+      "3. Faire des hypothèses, de la plus probable à la plus rare.",
+      "4. Mesurer pour confirmer ou éliminer chaque hypothèse (hors tension quand c'est possible).",
+      "5. Réparer, puis vérifier que tout remarche et que la cause est supprimée."
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Symptôme et cause probable", "paires": [
+      { "g": "Le différentiel saute dès qu'il pleut", "d": "Infiltration d'eau dans une prise ou un luminaire extérieur" },
+      { "g": "Le disjoncteur des prises saute quand on branche le radiateur d'appoint", "d": "Surcharge du circuit" },
+      { "g": "Une lampe de va-et-vient ne marche que d'un côté", "d": "Commun et navette inversés" },
+      { "g": "Une prise est chaude et noircie", "d": "Borne mal serrée" },
+      { "g": "Plus d'eau chaude depuis l'abonnement modifié", "d": "Contacteur jour/nuit sur 0 ou signal non câblé" }
+    ] },
+    { "type": "astuce", "texte": "Pour trouver un défaut d'isolement qui fait sauter un différentiel, coupe tous les disjoncteurs de la rangée, réarme le différentiel, puis remonte les disjoncteurs un par un : celui qui fait sauter est le coupable." }
+  ],
+  "quiz": [
+    { "question": "Quelle valeur maximale pour la prise de terre avec des différentiels 30 mA ?", "choix": ["10 Ω", "50 Ω", "100 Ω", "1 000 Ω"], "bonne": 2, "explication": "La norme recommande 100 Ω au maximum." },
+    { "question": "Sous quelle tension mesure-t-on l'isolement d'un circuit 230 V ?", "choix": ["50 V", "250 V", "500 V", "1 000 V"], "bonne": 2, "explication": "On mesure sous 500 V continu." },
+    { "question": "Quelle est la première étape d'un dépannage ?", "choix": ["Changer le disjoncteur", "Écouter le client", "Mesurer l'isolement", "Couper le compteur"], "bonne": 1, "explication": "Le client donne souvent l'indice principal." },
+    { "question": "Un différentiel saute : comment trouver le circuit en défaut ?", "choix": ["Changer le différentiel", "Remonter les disjoncteurs un par un", "Mesurer la tension du compteur", "Attendre"], "bonne": 1, "explication": "On isole le circuit coupable en remontant les disjoncteurs un par un." },
+    { "question": "Quel document atteste la conformité d'une installation neuve ?", "choix": ["Le devis", "L'attestation Consuel", "La facture Enedis", "Le schéma unifilaire"], "bonne": 1, "explication": "Le Consuel délivre l'attestation de conformité nécessaire à la mise en service." }
+  ]
+}

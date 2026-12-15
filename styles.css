@@ -120,3 +120,11 @@ svg.tri{width:100%;height:auto;background:light-dark(#fbfaf6,#111a2e);border-rad
 .grille-sym .symbole{width:80px;height:60px}
 .grille-sym figcaption{font-size:14px;font-weight:600}
 .chap ul{max-width:68ch;padding-left:1.2em}
+svg.tableau-def{width:100%;height:auto;margin-top:12px}
+.tableau-def .fond{fill:light-dark(#e9e6de,#1d2945);stroke:var(--ligne)}
+.tableau-def .mod{fill:#fff;stroke:#14213d;stroke-width:2}
+.tableau-def .lab{font-size:16px;font-weight:700;fill:#14213d}
+.tableau-def .lab2{font-size:11px;fill:#5b6478}
+.tableau-def .manette{fill:#2a9d5c;transition:transform .3s}
+.tableau-def .saute .manette{fill:#d64545;transform:translateY(6px)}
+.tableau-def .saute .mod{stroke:#d64545;stroke-width:4}

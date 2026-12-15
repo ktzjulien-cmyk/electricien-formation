@@ -1,0 +1,125 @@
+{
+ "id": "B6",
+ "titre": "Le tableau électrique",
+ "cours": [
+  {
+   "type": "titre",
+   "texte": "Organiser un tableau"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Une rangée par interrupteur différentiel 30 mA, avec ses disjoncteurs à droite.",
+    "Les circuits sont répartis entre les différentiels : on évite de mettre tout l'éclairage sur le même, pour ne pas se retrouver dans le noir au moindre défaut.",
+    "8 circuits au maximum par interrupteur différentiel.",
+    "Une réserve d'au moins 20 % de place libre pour les ajouts futurs.",
+    "Chaque disjoncteur est repéré par une étiquette claire (« Prises chambre 1 », « Four »…)."
+   ]
+  },
+  {
+   "type": "titre",
+   "texte": "Câbler proprement"
+  },
+  {
+   "type": "liste",
+   "items": [
+    "Les peignes d'alimentation horizontaux relient les disjoncteurs d'une rangée : moins de fils, moins de risques de mauvais serrage.",
+    "Les fils sont rangés dans les goulottes, sans croisements inutiles.",
+    "Le bornier de terre reçoit tous les conducteurs vert et jaune.",
+    "Chaque borne est serrée au bon couple : un mauvais serrage chauffe et peut provoquer un incendie."
+   ]
+  },
+  {
+   "type": "activite",
+   "activite": "association",
+   "titre": "Les règles du tableau",
+   "paires": [
+    {
+     "g": "Place libre à prévoir",
+     "d": "20 % au minimum"
+    },
+    {
+     "g": "Circuits derrière un différentiel",
+     "d": "8 au maximum"
+    },
+    {
+     "g": "Peigne d'alimentation",
+     "d": "Alimente les disjoncteurs d'une rangée"
+    },
+    {
+     "g": "Bornier de terre",
+     "d": "Reçoit tous les fils vert et jaune"
+    },
+    {
+     "g": "Plaque de cuisson",
+     "d": "Derrière un différentiel type A"
+    },
+    {
+     "g": "Congélateur",
+     "d": "Derrière un différentiel type F"
+    }
+   ]
+  },
+  {
+   "type": "astuce",
+   "texte": "Garde toujours une photo du tableau terminé et de l'étiquetage : en dépannage, ça fait gagner beaucoup de temps."
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Quelle réserve de place libre faut-il laisser dans le tableau ?",
+   "choix": [
+    "5 %",
+    "10 %",
+    "20 %",
+    "50 %"
+   ],
+   "bonne": 2,
+   "explication": "Au moins 20 % de réserve."
+  },
+  {
+   "question": "Combien de circuits au maximum derrière un interrupteur différentiel ?",
+   "choix": [
+    "4",
+    "8",
+    "12",
+    "Sans limite"
+   ],
+   "bonne": 1,
+   "explication": "8 circuits au maximum."
+  },
+  {
+   "question": "Pourquoi répartir l'éclairage sur plusieurs différentiels ?",
+   "choix": [
+    "C'est moins cher",
+    "Pour ne pas être dans le noir si un différentiel déclenche",
+    "Pour le Consuel uniquement",
+    "Pour équilibrer les phases"
+   ],
+   "bonne": 1,
+   "explication": "Si tout l'éclairage est sur le même différentiel, un défaut plonge le logement dans le noir."
+  },
+  {
+   "question": "À quoi sert un peigne d'alimentation ?",
+   "choix": [
+    "À relier la terre",
+    "À alimenter plusieurs disjoncteurs d'une rangée",
+    "À ranger les fils",
+    "À tester le différentiel"
+   ],
+   "bonne": 1,
+   "explication": "Il distribue la phase et le neutre aux disjoncteurs de la rangée."
+  },
+  {
+   "question": "Que risque une borne mal serrée ?",
+   "choix": [
+    "Rien",
+    "Un échauffement et un incendie",
+    "Un déclenchement du différentiel",
+    "Une surtension"
+   ],
+   "bonne": 1,
+   "explication": "Le mauvais contact chauffe : c'est une cause fréquente d'incendie."
+  }
+ ]
+}

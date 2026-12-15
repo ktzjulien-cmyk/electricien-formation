@@ -1,0 +1,30 @@
+{
+  "id": "B1",
+  "titre": "Du compteur au tableau",
+  "cours": [
+    { "type": "titre", "texte": "Le parcours de l'électricité" },
+    { "type": "texte", "texte": "Le câble du réseau arrive au coffret de coupure en limite de propriété, puis au compteur (Linky). Tout ce qui est avant le disjoncteur de branchement appartient au gestionnaire de réseau (Enedis) : l'électricien n'y touche pas." },
+    { "type": "liste", "items": [
+      "Le disjoncteur de branchement (AGCP) : appareil général de commande et de protection. Il est réglé selon l'abonnement (par exemple 30 A pour 6 kVA), il est différentiel 500 mA et c'est lui qu'on coupe pour isoler toute l'installation.",
+      "Le tableau de répartition : il reçoit les interrupteurs différentiels 30 mA et les disjoncteurs de chaque circuit.",
+      "La gaine technique logement (GTL) : l'emplacement qui regroupe le tableau, le compteur et le coffret de communication, de 0,60 m de large au minimum."
+    ] },
+    { "type": "titre", "texte": "La mise à la terre" },
+    { "type": "texte", "texte": "Toutes les masses métalliques et toutes les prises sont reliées à la terre. Le circuit de terre va de la barrette du tableau à la barrette de coupure (pour pouvoir mesurer), puis au piquet ou à la boucle à fond de fouille enterrée." },
+    { "type": "activite", "activite": "association", "titre": "Remets chaque élément à sa place", "paires": [
+      { "g": "Compteur Linky", "d": "Mesure la consommation, appartient au réseau" },
+      { "g": "Disjoncteur de branchement", "d": "Coupe tout le logement, réglé selon l'abonnement" },
+      { "g": "Interrupteur différentiel 30 mA", "d": "Protège les personnes sur une rangée de circuits" },
+      { "g": "Barrette de coupure", "d": "Permet de mesurer la prise de terre" },
+      { "g": "GTL", "d": "Emplacement qui regroupe tableau et compteur" }
+    ] },
+    { "type": "astuce", "texte": "Avant d'intervenir sur le tableau, coupe le disjoncteur de branchement et vérifie l'absence de tension en aval. Les bornes d'arrivée du disjoncteur restent sous tension." }
+  ],
+  "quiz": [
+    { "question": "À qui appartient le compteur ?", "choix": ["Au propriétaire", "Au gestionnaire de réseau", "À l'électricien", "Au fournisseur d'énergie"], "bonne": 1, "explication": "Le compteur et tout ce qui est en amont du disjoncteur de branchement appartiennent au gestionnaire de réseau." },
+    { "question": "Quelle est la sensibilité du disjoncteur de branchement ?", "choix": ["30 mA", "300 mA", "500 mA", "Il n'est pas différentiel"], "bonne": 2, "explication": "Il est différentiel 500 mA : il protège contre les incendies, pas les personnes." },
+    { "question": "À quoi sert la barrette de coupure ?", "choix": ["À couper le courant", "À déconnecter la terre pour la mesurer", "À relier le neutre", "À poser le compteur"], "bonne": 1, "explication": "On l'ouvre pour mesurer la résistance de la prise de terre." },
+    { "question": "Quelle largeur minimale pour une GTL ?", "choix": ["0,25 m", "0,45 m", "0,60 m", "1 m"], "bonne": 2, "explication": "La GTL fait au moins 0,60 m de large." },
+    { "question": "Après avoir coupé le disjoncteur de branchement, qu'est-ce qui reste sous tension ?", "choix": ["Rien", "Ses bornes d'arrivée", "Les prises", "La terre"], "bonne": 1, "explication": "L'amont du disjoncteur reste alimenté par le réseau." }
+  ]
+}

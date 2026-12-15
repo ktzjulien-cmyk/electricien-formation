@@ -1,0 +1,30 @@
+{
+  "id": "B7",
+  "titre": "Pièces d'eau et volumes",
+  "cours": [
+    { "type": "titre", "texte": "Pourquoi des volumes" },
+    { "type": "texte", "texte": "L'eau et le corps mouillé conduisent beaucoup mieux le courant. Dans une salle de bain, la norme découpe l'espace autour de la baignoire ou de la douche en volumes, avec des règles de plus en plus strictes à mesure qu'on s'approche de l'eau." },
+    { "type": "liste", "items": [
+      "Volume 0 : l'intérieur de la baignoire ou du bac à douche. Seul le matériel en très basse tension de sécurité 12 V (TBTS), IPX7, est admis.",
+      "Volume 1 : au-dessus du volume 0, jusqu'à 2,25 m de haut. TBTS 12 V, IPX4 ; un chauffe-eau horizontal peut y être installé sous conditions.",
+      "Volume 2 : une bande de 60 cm autour du volume 1. Matériel de classe II, IPX4 : luminaires, radiateur sèche-serviettes adaptés.",
+      "Hors volume : au-delà, on peut installer des prises et des interrupteurs ordinaires, protégés par le différentiel 30 mA."
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Où ai-je le droit de le poser ?", "paires": [
+      { "g": "Prise de courant 16 A", "d": "Hors volume" },
+      { "g": "Luminaire classe II IPX4", "d": "Volume 2" },
+      { "g": "Spot 12 V TBTS étanche IPX7", "d": "Volume 0" },
+      { "g": "Chauffe-eau horizontal, sous conditions", "d": "Volume 1" }
+    ] },
+    { "type": "titre", "texte": "La liaison équipotentielle" },
+    { "type": "texte", "texte": "Dans la salle de bain, on relie à la terre toutes les parties métalliques (canalisations d'eau, baignoire métallique, bâti de douche) par un conducteur vert et jaune de 2,5 mm² protégé ou 4 mm². Ainsi, aucune différence de tension dangereuse ne peut apparaître entre deux éléments qu'on toucherait en même temps." },
+    { "type": "astuce", "texte": "Les volumes se mesurent aussi à travers les parois : une cloison fixe jusqu'au plafond arrête le volume, un simple rideau de douche non." }
+  ],
+  "quiz": [
+    { "question": "Jusqu'à quelle hauteur s'étend le volume 1 ?", "choix": ["2 m", "2,25 m", "2,50 m", "Jusqu'au plafond"], "bonne": 1, "explication": "Le volume 1 monte jusqu'à 2,25 m au-dessus du fond de la baignoire ou du receveur." },
+    { "question": "Quelle largeur fait le volume 2 ?", "choix": ["30 cm", "60 cm", "1 m", "2 m"], "bonne": 1, "explication": "Le volume 2 est une bande de 60 cm autour du volume 1." },
+    { "question": "Où peut-on installer une prise de courant ordinaire ?", "choix": ["Volume 1", "Volume 2", "Hors volume", "Nulle part dans une salle de bain"], "bonne": 2, "explication": "Les prises se posent hors volume." },
+    { "question": "Quelle tension est admise dans le volume 0 ?", "choix": ["230 V", "TBTS 12 V", "24 V continu", "Aucune"], "bonne": 1, "explication": "Seule la très basse tension de sécurité 12 V est admise." },
+    { "question": "À quoi sert la liaison équipotentielle ?", "choix": ["À alimenter le chauffe-eau", "À éviter une tension dangereuse entre deux éléments métalliques", "À protéger contre la foudre", "À faire de la place dans le tableau"], "bonne": 1, "explication": "Elle met toutes les masses métalliques au même potentiel." }
+  ]
+}

@@ -367,3 +367,35 @@ window.ACTIVITES.triphase = el => {
   dessiner();
   requestAnimationFrame(boucle);
 };
+
+// ---------------------------------------------------------------------------
+// Simulateur de défauts : on provoque un défaut, on voit quel appareil coupe.
+// ---------------------------------------------------------------------------
+window.ACTIVITES.defauts = el => {
+  const D = [
+    { id: 'surcharge', nom: 'Surcharge', txt: "Radiateur + four + bouilloire sur la même ligne de prises : 24 A sur un circuit prévu pour 16 A.", coupe: 'disj', pourquoi: "Le disjoncteur divisionnaire coupe au bout de quelques secondes à quelques minutes : sa partie thermique (un bilame) chauffe et se déclenche. Le câble est protégé contre l'échauffement." },
+    { id: 'cc', nom: 'Court-circuit', txt: "Un fil de phase touche le neutre dans une boîte de dérivation : le courant monte à plusieurs centaines d'ampères.", coupe: 'disj', pourquoi: "Le disjoncteur divisionnaire coupe en quelques millisecondes : sa partie magnétique (une bobine) réagit instantanément au courant énorme." },
+    { id: 'fuite', nom: 'Fuite à la terre', txt: "L'isolant de la résistance du lave-linge est abîmé : 40 mA partent vers la terre par la carcasse.", coupe: 'diff', pourquoi: "L'interrupteur différentiel 30 mA compare le courant qui part par la phase et celui qui revient par le neutre. Il manque 40 mA : il coupe toute sa rangée." },
+    { id: 'personne', nom: 'Contact avec une personne', txt: "Quelqu'un touche un fil dénudé : 50 mA traversent son corps vers le sol.", coupe: 'diff', pourquoi: "Le différentiel 30 mA coupe en moins de 40 ms, avant que le cœur ne soit atteint. Le disjoncteur, lui, ne voit rien : 50 mA, c'est bien trop faible pour lui." }
+  ];
+  el.innerHTML = `
+    <h3 style="margin:0 0 4px">Qui coupe le courant ?</h3>
+    <p style="margin:0 0 10px">Choisis un défaut et regarde quel appareil du tableau se déclenche.</p>
+    <div class="actions" style="margin-top:0">${D.map(d => `<button class="btn second" data-d="${d.id}" aria-pressed="false">${d.nom}</button>`).join('')}</div>
+    <svg viewBox="0 0 400 170" class="tableau-def" role="img" aria-label="Tableau avec interrupteur différentiel et disjoncteurs">
+      <rect x="10" y="10" width="380" height="150" rx="12" class="fond"/>
+      <g id="g-diff"><rect x="30" y="40" width="70" height="90" rx="6" class="mod"/><text x="65" y="78" text-anchor="middle" class="lab">ID</text><text x="65" y="98" text-anchor="middle" class="lab2">30 mA</text><rect x="52" y="108" width="26" height="14" rx="3" class="manette"/></g>
+      ${[0, 1, 2].map(i => `<g id="g-disj${i}"><rect x="${130 + i * 80}" y="40" width="55" height="90" rx="6" class="mod"/><text x="${157 + i * 80}" y="78" text-anchor="middle" class="lab">${['16 A', '20 A', '10 A'][i]}</text><text x="${157 + i * 80}" y="98" text-anchor="middle" class="lab2">${['Prises', 'Lave-linge', 'Lumière'][i]}</text><rect x="${145 + i * 80}" y="108" width="26" height="14" rx="3" class="manette"/></g>`).join('')}
+    </svg>
+    <div class="retour" aria-live="polite"></div>`;
+  const svg = el.querySelector('svg'), ret = el.querySelector('.retour');
+  el.querySelector('.actions').addEventListener('click', e => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    const d = D.find(x => x.id === b.dataset.d);
+    el.querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    svg.querySelectorAll('g').forEach(g => g.classList.remove('saute'));
+    svg.querySelector(d.coupe === 'diff' ? '#g-diff' : (d.id === 'surcharge' ? '#g-disj0' : '#g-disj1')).classList.add('saute');
+    ret.className = 'retour ok';
+    ret.innerHTML = `<b>${d.txt}</b><br>${d.pourquoi}`;
+  });
+};
