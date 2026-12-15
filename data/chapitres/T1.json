@@ -1,0 +1,47 @@
+{
+  "id": "T1",
+  "titre": "Tension, courant, résistance, puissance",
+  "cours": [
+    { "type": "titre", "texte": "L'image de l'eau" },
+    { "type": "texte", "texte": "Imagine un tuyau d'eau. La tension (U, en volts) c'est la pression qui pousse l'eau. Le courant (I, en ampères) c'est le débit d'eau qui passe. La résistance (R, en ohms) c'est le tuyau plus ou moins étroit qui freine le passage." },
+    { "type": "formule", "texte": "U = R × I" },
+    { "type": "texte", "texte": "C'est la loi d'Ohm. Si tu connais deux des trois valeurs, tu trouves la troisième : I = U ÷ R et R = U ÷ I." },
+    { "type": "activite", "activite": "ohm" },
+    { "type": "titre", "texte": "La puissance" },
+    { "type": "formule", "texte": "P = U × I" },
+    { "type": "texte", "texte": "La puissance (P, en watts) dit combien d'énergie un appareil consomme à chaque instant. Un radiateur de 2 000 W sous 230 V tire environ 8,7 A : c'est pour ça qu'on le met sur un circuit protégé en 16 A ou 20 A." },
+    { "type": "astuce", "texte": "Sur le chantier, on raisonne souvent à l'envers : je connais la puissance de l'appareil et la tension du réseau, je calcule le courant pour choisir le câble et le disjoncteur." }
+  ],
+  "quiz": [
+    {
+      "question": "Une lampe a une résistance de 460 Ω sous 230 V. Quel courant la traverse ?",
+      "choix": ["0,5 A", "2 A", "105 800 A", "230 A"],
+      "bonne": 0,
+      "explication": "I = U ÷ R = 230 ÷ 460 = 0,5 A."
+    },
+    {
+      "question": "Quelle est l'unité de la puissance ?",
+      "choix": ["Le volt (V)", "L'ampère (A)", "Le watt (W)", "L'ohm (Ω)"],
+      "bonne": 2,
+      "explication": "La puissance s'exprime en watts. Le volt mesure la tension, l'ampère le courant, l'ohm la résistance."
+    },
+    {
+      "question": "Un four de 3 450 W est branché en 230 V. Quel courant consomme-t-il ?",
+      "choix": ["10 A", "15 A", "20 A", "32 A"],
+      "bonne": 1,
+      "explication": "I = P ÷ U = 3 450 ÷ 230 = 15 A."
+    },
+    {
+      "question": "Dans l'image de l'eau, à quoi correspond la tension ?",
+      "choix": ["Au débit", "À la pression", "Au diamètre du tuyau", "À la longueur du tuyau"],
+      "bonne": 1,
+      "explication": "La tension pousse les électrons comme la pression pousse l'eau."
+    },
+    {
+      "question": "Si la tension reste la même et que la résistance double, le courant…",
+      "choix": ["double", "reste le même", "est divisé par deux", "devient nul"],
+      "bonne": 2,
+      "explication": "I = U ÷ R : si R double, I est divisé par deux."
+    }
+  ]
+}

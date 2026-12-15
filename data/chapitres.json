@@ -1,0 +1,64 @@
+{
+  "parties": [
+    {
+      "id": "tronc",
+      "titre": "Tronc commun",
+      "sousTitre": "Bases et sécurité",
+      "couleur": "#f2b705",
+      "chapitres": [
+        { "id": "T1", "titre": "Tension, courant, résistance, puissance", "objectif": "Calculer avec la loi d'Ohm et P = U × I", "dispo": true },
+        { "id": "T2", "titre": "Courant alternatif, mono et triphasé", "objectif": "Distinguer 230 V et 400 V, phase, neutre, terre" },
+        { "id": "T3", "titre": "Lire un schéma électrique", "objectif": "Reconnaître les symboles, lire un schéma développé et unifilaire" },
+        { "id": "T4", "titre": "Risque électrique et prévention", "objectif": "Expliquer l'électrisation, les EPI, la consignation" },
+        { "id": "T5", "titre": "Habilitation électrique", "objectif": "Savoir ce que permettent B0, B1V, B2V, BR, BC" },
+        { "id": "T6", "titre": "Mesures et contrôles", "objectif": "Utiliser multimètre, VAT, pince ampèremétrique" }
+      ]
+    },
+    {
+      "id": "batiment",
+      "titre": "Bâtiment",
+      "sousTitre": "Le logement, du compteur à la remise des clés",
+      "couleur": "#1f7ae0",
+      "chapitres": [
+        { "id": "B1", "titre": "Du compteur au tableau", "objectif": "Identifier branchement, AGCP, liaison à la terre" },
+        { "id": "B2", "titre": "Disjoncteurs et différentiels", "objectif": "Choisir calibre, courbe, 30 mA type AC, A ou F" },
+        { "id": "B3", "titre": "Circuits prises et spécialisés", "objectif": "Dimensionner section et protection" },
+        { "id": "B4", "titre": "Simple allumage et va-et-vient", "objectif": "Câbler et dépanner les deux montages" },
+        { "id": "B5", "titre": "Télérupteur, minuterie, variateur", "objectif": "Commander un éclairage depuis 3 points ou plus" },
+        { "id": "B6", "titre": "Le tableau électrique", "objectif": "Organiser rangées, peignes, repérage, réserve" },
+        { "id": "B7", "titre": "Pièces d'eau et volumes", "objectif": "Appliquer les volumes 0 à 3 de la salle de bain" },
+        { "id": "B8", "titre": "Chauffage, eau chaude, heures creuses", "objectif": "Câbler un contacteur jour/nuit" },
+        { "id": "B9", "titre": "Courants faibles et VDI", "objectif": "Câbler une prise RJ45 et un coffret de communication" },
+        { "id": "B10", "titre": "Mise en service et dépannage", "objectif": "Contrôler isolement, continuité, terre ; trouver une panne" }
+      ]
+    },
+    {
+      "id": "industriel",
+      "titre": "Industriel",
+      "sousTitre": "Du moteur à l'automate",
+      "couleur": "#e0531f",
+      "chapitres": [
+        { "id": "I1", "titre": "Distribution en atelier", "objectif": "Lire une distribution triphasée, régimes TT, TN, IT" },
+        { "id": "I2", "titre": "Le moteur asynchrone triphasé", "objectif": "Lire une plaque, coupler en étoile ou triangle" },
+        { "id": "I3", "titre": "Contacteur, relais thermique, disjoncteur-moteur", "objectif": "Choisir et régler la protection d'un moteur" },
+        { "id": "I4", "titre": "Marche-arrêt avec auto-maintien", "objectif": "Câbler puissance et commande" },
+        { "id": "I5", "titre": "Inversion du sens de marche", "objectif": "Câbler deux contacteurs avec verrouillage" },
+        { "id": "I6", "titre": "Étoile-triangle et variateur", "objectif": "Limiter le courant de démarrage" },
+        { "id": "I7", "titre": "Capteurs et détecteurs", "objectif": "Distinguer fin de course, inductif, photoélectrique" },
+        { "id": "I8", "titre": "Initiation aux automates", "objectif": "Lire un programme en langage à contacts" },
+        { "id": "I9", "titre": "L'armoire électrique", "objectif": "Organiser, repérer et câbler une armoire" },
+        { "id": "I10", "titre": "Maintenance et dépannage industriel", "objectif": "Suivre une méthode de diagnostic, consigner" }
+      ]
+    },
+    {
+      "id": "energies",
+      "titre": "Énergies nouvelles",
+      "sousTitre": "Photovoltaïque et recharge",
+      "couleur": "#2a9d5c",
+      "chapitres": [
+        { "id": "E1", "titre": "Photovoltaïque en autoconsommation", "objectif": "Panneaux, onduleur, protections AC et DC" },
+        { "id": "E2", "titre": "Bornes de recharge (IRVE)", "objectif": "Choisir puissance, protection et câble d'une borne" }
+      ]
+    }
+  ]
+}
