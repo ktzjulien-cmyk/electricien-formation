@@ -1,0 +1,34 @@
+{
+  "id": "T6",
+  "titre": "Mesures et contrôles",
+  "cours": [
+    { "type": "titre", "texte": "Les appareils de l'électricien" },
+    { "type": "liste", "items": [
+      "Le multimètre : mesure la tension (V), le courant (A) et la résistance (Ω). Il sert au dépannage.",
+      "Le VAT (vérificateur d'absence de tension) : c'est le seul appareil autorisé pour vérifier qu'un circuit est hors tension avant de travailler.",
+      "La pince ampèremétrique : mesure le courant sans couper le circuit, en entourant un seul conducteur.",
+      "Le contrôleur d'installation : mesure l'isolement, la continuité de la terre et la valeur de la prise de terre."
+    ] },
+    { "type": "titre", "texte": "Brancher le multimètre au bon endroit" },
+    { "type": "liste", "items": [
+      "Tension : en parallèle, les pointes de touche de part et d'autre de ce qu'on mesure. Calibre V~ pour l'alternatif.",
+      "Courant : en série, il faut ouvrir le circuit et faire passer le courant dans l'appareil. Sur le chantier, on utilise plutôt la pince.",
+      "Résistance et continuité : toujours hors tension, sinon on abîme l'appareil."
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Quel appareil pour quelle mesure ?", "paires": [
+      { "g": "Vérifier qu'un circuit est coupé avant de travailler", "d": "VAT" },
+      { "g": "Mesurer le courant d'un chauffe-eau sans débrancher", "d": "Pince ampèremétrique" },
+      { "g": "Contrôler l'isolement d'un câble", "d": "Contrôleur d'installation (mégohmmètre)" },
+      { "g": "Mesurer la tension d'une prise", "d": "Multimètre en V~" },
+      { "g": "Vérifier qu'un fil n'est pas coupé", "d": "Multimètre en continuité, hors tension" }
+    ] },
+    { "type": "astuce", "texte": "Pince ampèremétrique : si tu entoures le câble entier (phase et neutre ensemble), tu lis 0 A. Les deux courants s'annulent. Il faut entourer un seul conducteur." }
+  ],
+  "quiz": [
+    { "question": "Comment branche-t-on un multimètre pour mesurer une tension ?", "choix": ["En série", "En parallèle", "Sur la terre seulement", "Peu importe"], "bonne": 1, "explication": "La tension se mesure en parallèle, aux bornes de l'élément." },
+    { "question": "Quel est le seul appareil autorisé pour la vérification d'absence de tension ?", "choix": ["Le multimètre", "Le tournevis testeur", "Le VAT", "La pince ampèremétrique"], "bonne": 2, "explication": "Seul un VAT conforme à la norme est autorisé." },
+    { "question": "Tu entoures un câble entier avec la pince et tu lis 0 A. Pourquoi ?", "choix": ["La pince est cassée", "Le courant aller et retour s'annulent", "Il n'y a pas de courant", "Il faut changer de calibre"], "bonne": 1, "explication": "Phase et neutre portent le même courant dans des sens opposés : il faut entourer un seul fil." },
+    { "question": "Une mesure de résistance se fait…", "choix": ["sous tension", "hors tension", "avec la pince", "avec le VAT"], "bonne": 1, "explication": "Toujours hors tension, sinon la mesure est fausse et l'appareil peut être détruit." },
+    { "question": "Quel appareil mesure la valeur de la prise de terre ?", "choix": ["Le multimètre", "Le contrôleur d'installation", "Le VAT", "Le wattmètre"], "bonne": 1, "explication": "Le contrôleur d'installation mesure isolement, continuité et prise de terre." }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "T3",
+  "titre": "Lire un schéma électrique",
+  "cours": [
+    { "type": "titre", "texte": "Pourquoi des schémas" },
+    { "type": "texte", "texte": "Un schéma est le langage commun des électriciens. Il dit quel matériel poser et comment le relier, sans avoir à le décrire en phrases. Les symboles sont normalisés : le même dessin veut dire la même chose partout en Europe." },
+    { "type": "titre", "texte": "Les symboles à connaître" },
+    { "type": "symboles", "items": [
+      { "symbole": "interrupteur", "nom": "Interrupteur" },
+      { "symbole": "vaetvient", "nom": "Va-et-vient" },
+      { "symbole": "poussoir", "nom": "Bouton poussoir" },
+      { "symbole": "lampe", "nom": "Lampe" },
+      { "symbole": "prise", "nom": "Prise de courant" },
+      { "symbole": "disjoncteur", "nom": "Disjoncteur" },
+      { "symbole": "differentiel", "nom": "Différentiel" },
+      { "symbole": "fusible", "nom": "Fusible" },
+      { "symbole": "terre", "nom": "Terre" },
+      { "symbole": "telerupteur", "nom": "Télérupteur" },
+      { "symbole": "bobine", "nom": "Bobine de contacteur" },
+      { "symbole": "moteur", "nom": "Moteur" }
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Retrouve le nom de chaque symbole", "paires": [
+      { "g": "symbole:lampe", "d": "Lampe" },
+      { "g": "symbole:prise", "d": "Prise de courant" },
+      { "g": "symbole:disjoncteur", "d": "Disjoncteur" },
+      { "g": "symbole:vaetvient", "d": "Va-et-vient" },
+      { "g": "symbole:terre", "d": "Terre" },
+      { "g": "symbole:moteur", "d": "Moteur" }
+    ] },
+    { "type": "titre", "texte": "Trois façons de dessiner" },
+    { "type": "liste", "items": [
+      "Le schéma développé (ou multifilaire) : chaque fil est dessiné. C'est celui qu'on suit pour câbler.",
+      "Le schéma unifilaire : un seul trait représente tous les fils d'un circuit, avec des petits traits obliques pour dire combien. C'est celui du tableau électrique.",
+      "Le schéma architectural (plan) : on place les symboles sur le plan du logement pour savoir où poser chaque appareil."
+    ] },
+    { "type": "astuce", "texte": "Sur un plan, compte les petits traits sur une liaison : 3 traits = 3 fils dans la gaine. Ça te dit tout de suite quel câble tirer." }
+  ],
+  "quiz": [
+    { "question": "Quel schéma suit-on pour câbler fil par fil ?", "choix": ["Le schéma architectural", "Le schéma unifilaire", "Le schéma développé", "Le synoptique"], "bonne": 2, "explication": "Le schéma développé représente chaque conducteur." },
+    { "question": "Sur un schéma unifilaire, que veulent dire 3 petits traits sur une ligne ?", "choix": ["3 circuits", "3 conducteurs", "3 mm²", "3 ampères"], "bonne": 1, "explication": "Chaque petit trait oblique représente un conducteur." },
+    { "question": "Quel schéma place les appareils sur le plan du logement ?", "choix": ["Développé", "Unifilaire", "Architectural", "Fonctionnel"], "bonne": 2, "explication": "Le schéma architectural sert à l'implantation." },
+    { "question": "Un cercle avec une croix dedans représente…", "choix": ["un moteur", "une lampe", "une prise", "un fusible"], "bonne": 1, "explication": "C'est le symbole d'un point lumineux." },
+    { "question": "Pourquoi les symboles sont-ils normalisés ?", "choix": ["Pour faire joli", "Pour que tout le monde les lise de la même façon", "Parce que c'est moins cher", "Ils ne le sont pas"], "bonne": 1, "explication": "La norme garantit qu'un schéma est compris par tous les électriciens." }
+  ]
+}

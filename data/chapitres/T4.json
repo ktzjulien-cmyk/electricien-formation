@@ -1,0 +1,38 @@
+{
+  "id": "T4",
+  "titre": "Risque électrique et prévention",
+  "cours": [
+    { "type": "titre", "texte": "Ce que fait le courant au corps" },
+    { "type": "texte", "texte": "Le danger vient du courant qui traverse le corps, pas de la tension seule. Dès 10 mA, les muscles se contractent et on peut ne plus lâcher un fil. Vers 30 mA, la respiration est gênée. Au-delà de 75 mA, le cœur peut se mettre en fibrillation : c'est mortel sans secours rapide." },
+    { "type": "liste", "items": [
+      "Électrisation : le courant traverse le corps (brûlures, contractions, chute).",
+      "Électrocution : électrisation qui entraîne la mort.",
+      "Le différentiel 30 mA coupe avant le seuil dangereux pour le cœur : il est obligatoire sur tous les circuits d'un logement."
+    ] },
+    { "type": "titre", "texte": "Contact direct et contact indirect" },
+    { "type": "texte", "texte": "Contact direct : on touche une partie normalement sous tension (un fil dénudé, une borne). Contact indirect : on touche une masse métallique qui s'est retrouvée sous tension à cause d'un défaut (carcasse de machine à laver). Contre le contact indirect, on relie les masses à la terre et on met un différentiel." },
+    { "type": "titre", "texte": "Les 5 étapes de la consignation" },
+    { "type": "liste", "items": [
+      "1. Séparer : ouvrir l'appareil de coupure du circuit.",
+      "2. Condamner : verrouiller cet appareil en position ouverte (cadenas) et poser une pancarte.",
+      "3. Identifier : vérifier qu'on travaille bien sur l'ouvrage coupé.",
+      "4. Vérifier l'absence de tension (VAT), sur tous les conducteurs, avec un appareil testé avant et après.",
+      "5. Mettre à la terre et en court-circuit si besoin (obligatoire en haute tension, conseillé en basse tension s'il y a un risque de retour de tension)."
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Associe chaque danger à sa protection", "paires": [
+      { "g": "Toucher la carcasse d'un appareil en défaut", "d": "Mise à la terre et différentiel 30 mA" },
+      { "g": "Quelqu'un remet le courant pendant le travail", "d": "Cadenas de consignation" },
+      { "g": "Arc électrique au visage", "d": "Écran facial anti-UV" },
+      { "g": "Fil resté sous tension par erreur", "d": "Vérification d'absence de tension (VAT)" },
+      { "g": "Toucher une borne nue sous tension", "d": "Gants isolants" }
+    ] },
+    { "type": "astuce", "texte": "Un VAT se teste sur une source connue avant ET après la mesure : s'il est tombé en panne entre les deux, tu le sauras." }
+  ],
+  "quiz": [
+    { "question": "À partir de quel courant le cœur risque-t-il la fibrillation ?", "choix": ["1 mA", "10 mA", "Environ 75 mA", "1 A"], "bonne": 2, "explication": "Au-delà d'environ 75 mA, le risque de fibrillation cardiaque est réel." },
+    { "question": "Quelle est la première étape de la consignation ?", "choix": ["Vérifier l'absence de tension", "Séparer l'ouvrage de sa source", "Mettre à la terre", "Poser une pancarte"], "bonne": 1, "explication": "On sépare d'abord, puis on condamne, on identifie et on vérifie." },
+    { "question": "Toucher la carcasse métallique d'un lave-linge en défaut, c'est…", "choix": ["un contact direct", "un contact indirect", "un court-circuit", "une surcharge"], "bonne": 1, "explication": "La masse n'est pas censée être sous tension : c'est un contact indirect." },
+    { "question": "Que faut-il faire avec le VAT avant et après la mesure ?", "choix": ["Le recharger", "Le tester sur une source connue", "Le mettre à la terre", "Rien"], "bonne": 1, "explication": "On vérifie que l'appareil fonctionne, avant et après." },
+    { "question": "Quel appareil protège les personnes contre les contacts indirects dans un logement ?", "choix": ["Le disjoncteur 10 A", "Le différentiel 30 mA", "Le fusible", "Le télérupteur"], "bonne": 1, "explication": "Le différentiel 30 mA détecte la fuite de courant vers la terre et coupe." }
+  ]
+}

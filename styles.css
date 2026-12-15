@@ -103,3 +103,20 @@ svg.cablage{width:100%;height:auto;background:light-dark(#fbfaf6,#111a2e);border
 .vue3d .leg{position:absolute;left:10px;bottom:10px;right:10px;color:#fff;font-size:14px;text-shadow:0 1px 3px #000}
 .cablage .lettre{font-size:16px;font-weight:700;fill:var(--ink)}
 .leg3d{font-weight:600;margin:8px 0 0}
+.symbole{width:64px;height:48px;flex:none}
+.assoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.assoc>div{display:grid;gap:8px;align-content:start}
+.assoc button{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 10px;border-radius:10px;border:2px solid var(--ligne);background:var(--panneau);color:var(--ink);text-align:left;font-size:15px}
+.assoc button.choisi{border-color:var(--jaune);box-shadow:0 0 0 2px var(--jaune) inset}
+.assoc button.lie{background:light-dark(#f1eee6,#222d48)}
+.assoc button.bon{border-color:var(--bon)}
+.assoc button.faux{border-color:var(--faux)}
+.num-lien{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#14213d;color:#fff;font-size:13px;font-weight:700;margin-left:auto}
+.assoc .d .num-lien{margin-left:0}
+svg.tri{width:100%;height:auto;background:light-dark(#fbfaf6,#111a2e);border-radius:12px;border:1px solid var(--ligne)}
+.actions [aria-pressed=true]{border-color:var(--jaune);background:light-dark(#fff6d6,#2b2a17)}
+.grille-sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.grille-sym figure{margin:0;background:var(--panneau);border:1px solid var(--ligne);border-radius:10px;padding:10px;text-align:center}
+.grille-sym .symbole{width:80px;height:60px}
+.grille-sym figcaption{font-size:14px;font-weight:600}
+.chap ul{max-width:68ch;padding-left:1.2em}

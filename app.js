@@ -64,6 +64,8 @@ async function chapitre(id) {
       case 'formule': return `<div class="formule">${esc(b.texte)}</div>`;
       case 'astuce': return `<p class="astuce">${esc(b.texte)}</p>`;
       case 'image': return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" style="max-width:100%;border-radius:10px"><figcaption>${esc(b.legende || '')}</figcaption></figure>`;
+      case 'liste': return `<ul>${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      case 'symboles': return `<div class="grille-sym">${b.items.map(x => `<figure>${window.SYMBOLES?.[x.symbole] || ''}<figcaption>${esc(x.nom)}</figcaption></figure>`).join('')}</div>`;
       case 'activite': return `<div class="boite" data-activite="${esc(b.activite)}" data-bloc="${i}"></div>`;
       default: return `<p>${esc(b.texte)}</p>`;
     }

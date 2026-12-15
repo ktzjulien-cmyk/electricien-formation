@@ -1,0 +1,25 @@
+{
+  "id": "T2",
+  "titre": "Courant alternatif, mono et triphasé",
+  "cours": [
+    { "type": "titre", "texte": "Continu ou alternatif" },
+    { "type": "texte", "texte": "Une pile donne du courant continu : il circule toujours dans le même sens. Le réseau EDF (Enedis) donne du courant alternatif : il change de sens 100 fois par seconde. On dit que sa fréquence est de 50 hertz (50 Hz)." },
+    { "type": "texte", "texte": "L'alternatif a un gros avantage : on peut facilement monter ou baisser sa tension avec un transformateur. C'est ce qui permet de transporter l'électricité sur de longues distances." },
+    { "type": "titre", "texte": "Le monophasé" },
+    { "type": "texte", "texte": "Dans un logement, on reçoit en général une phase et un neutre : c'est le monophasé 230 V. La phase est le conducteur « actif », le neutre sert de retour. Le conducteur de terre (vert et jaune) ne transporte pas de courant en temps normal : il protège les personnes en cas de défaut." },
+    { "type": "titre", "texte": "Le triphasé" },
+    { "type": "texte", "texte": "En atelier, dans l'industrie et dans certaines maisons, on reçoit trois phases (L1, L2, L3) et un neutre. Les trois phases sont décalées d'un tiers de tour. On obtient deux tensions différentes selon où on mesure." },
+    { "type": "activite", "activite": "triphase" },
+    { "type": "liste", "items": ["Entre une phase et le neutre : 230 V, la tension simple (V).", "Entre deux phases : 400 V, la tension composée (U).", "U = V × √3, soit 230 × 1,73 ≈ 400 V."] },
+    { "type": "titre", "texte": "Les couleurs des conducteurs" },
+    { "type": "liste", "items": ["Neutre : bleu clair, toujours.", "Terre (PE) : vert et jaune, toujours.", "Phases : marron, noir et gris en triphasé ; en monophasé on prend souvent rouge ou marron.", "Interdit : utiliser le bleu ou le vert et jaune pour autre chose."] },
+    { "type": "astuce", "texte": "Le triphasé sert surtout aux gros moteurs et aux fortes puissances : à puissance égale, chaque fil transporte moins de courant, donc les câbles sont plus fins." }
+  ],
+  "quiz": [
+    { "question": "Quelle est la fréquence du réseau en France ?", "choix": ["50 Hz", "60 Hz", "100 Hz", "230 Hz"], "bonne": 0, "explication": "Le réseau européen est à 50 Hz ; l'Amérique du Nord est à 60 Hz." },
+    { "question": "Quelle tension mesure-t-on entre deux phases en triphasé ?", "choix": ["230 V", "400 V", "690 V", "110 V"], "bonne": 1, "explication": "C'est la tension composée : U = 230 × √3 ≈ 400 V." },
+    { "question": "Quelle est la couleur du conducteur de terre ?", "choix": ["Bleu", "Noir", "Vert et jaune", "Marron"], "bonne": 2, "explication": "Le vert et jaune est réservé à la terre (PE)." },
+    { "question": "En triphasé, de combien les phases sont-elles décalées entre elles ?", "choix": ["Un quart de tour (90°)", "Un tiers de tour (120°)", "Un demi-tour (180°)", "Elles ne sont pas décalées"], "bonne": 1, "explication": "Les trois phases sont décalées de 120°, soit un tiers de tour." },
+    { "question": "Pourquoi utilise-t-on le triphasé pour les gros moteurs ?", "choix": ["C'est moins dangereux", "Chaque fil transporte moins de courant à puissance égale", "Il n'y a pas besoin de terre", "La tension est plus basse"], "bonne": 1, "explication": "La puissance est répartie sur trois phases, les câbles peuvent donc être plus fins et le moteur tourne plus régulièrement." }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "T5",
+  "titre": "Habilitation électrique",
+  "cours": [
+    { "type": "titre", "texte": "C'est quoi, l'habilitation" },
+    { "type": "texte", "texte": "L'habilitation est un titre délivré par l'employeur. Elle dit ce que tu as le droit de faire au voisinage ou sur des installations électriques. Elle s'obtient après une formation (norme NF C 18-510) et doit être recyclée, en général tous les 3 ans." },
+    { "type": "titre", "texte": "Lire un symbole d'habilitation" },
+    { "type": "liste", "items": [
+      "1re lettre : B pour la basse tension (jusqu'à 1 000 V alternatif), H pour la haute tension.",
+      "Chiffre : 0 = non électricien (travaux non électriques au voisinage), 1 = exécutant électricien, 2 = chargé de travaux.",
+      "Lettre en plus : V = au voisinage, R = intervention (dépannage), C = consignation, T = travaux sous tension, E = opérations spécifiques (essais, mesurage, manœuvre)."
+    ] },
+    { "type": "activite", "activite": "association", "titre": "Qui a le droit de faire quoi ?", "paires": [
+      { "g": "B0", "d": "Peindre un local technique sans toucher aux installations" },
+      { "g": "B1V", "d": "Câbler sous les ordres d'un chargé de travaux" },
+      { "g": "B2V", "d": "Diriger une équipe qui travaille hors tension" },
+      { "g": "BR", "d": "Dépanner et remplacer un appareil seul" },
+      { "g": "BC", "d": "Consigner une installation pour d'autres" }
+    ] },
+    { "type": "texte", "texte": "Pour un électricien en bâtiment, la combinaison la plus courante est B1V, B2V, BR et BC. Dans l'industrie, on ajoute souvent BE Mesurage ou BE Essai." },
+    { "type": "astuce", "texte": "L'habilitation ne suit pas la personne d'une entreprise à l'autre : chaque employeur doit la redélivrer, même si la formation est encore valable." }
+  ],
+  "quiz": [
+    { "question": "Qui délivre l'habilitation électrique ?", "choix": ["L'organisme de formation", "L'employeur", "L'inspection du travail", "Enedis"], "bonne": 1, "explication": "L'organisme forme, mais c'est l'employeur qui habilite." },
+    { "question": "Que signifie le chiffre 2 dans B2V ?", "choix": ["Exécutant", "Chargé de travaux", "Non électricien", "2e niveau de tension"], "bonne": 1, "explication": "2 = chargé de travaux, il dirige et assure la sécurité de l'équipe." },
+    { "question": "Quelle lettre désigne la consignation ?", "choix": ["R", "V", "C", "T"], "bonne": 2, "explication": "C comme consignation (BC, HC)." },
+    { "question": "Quel titre faut-il pour dépanner seul un circuit en basse tension ?", "choix": ["B0", "B1V", "BR", "H0"], "bonne": 2, "explication": "BR = chargé d'intervention basse tension." },
+    { "question": "Tous les combien recommande-t-on de recycler l'habilitation ?", "choix": ["Tous les ans", "Tous les 3 ans", "Tous les 10 ans", "Jamais"], "bonne": 1, "explication": "La recommandation est de 3 ans au maximum." }
+  ]
+}

@@ -7,11 +7,11 @@
       "couleur": "#f2b705",
       "chapitres": [
         { "id": "T1", "titre": "Tension, courant, résistance, puissance", "objectif": "Calculer avec la loi d'Ohm et P = U × I", "dispo": true },
-        { "id": "T2", "titre": "Courant alternatif, mono et triphasé", "objectif": "Distinguer 230 V et 400 V, phase, neutre, terre" },
-        { "id": "T3", "titre": "Lire un schéma électrique", "objectif": "Reconnaître les symboles, lire un schéma développé et unifilaire" },
-        { "id": "T4", "titre": "Risque électrique et prévention", "objectif": "Expliquer l'électrisation, les EPI, la consignation" },
-        { "id": "T5", "titre": "Habilitation électrique", "objectif": "Savoir ce que permettent B0, B1V, B2V, BR, BC" },
-        { "id": "T6", "titre": "Mesures et contrôles", "objectif": "Utiliser multimètre, VAT, pince ampèremétrique" }
+        { "id": "T2", "titre": "Courant alternatif, mono et triphasé", "objectif": "Distinguer 230 V et 400 V, phase, neutre, terre", "dispo": true },
+        { "id": "T3", "titre": "Lire un schéma électrique", "objectif": "Reconnaître les symboles, lire un schéma développé et unifilaire", "dispo": true },
+        { "id": "T4", "titre": "Risque électrique et prévention", "objectif": "Expliquer l'électrisation, les EPI, la consignation", "dispo": true },
+        { "id": "T5", "titre": "Habilitation électrique", "objectif": "Savoir ce que permettent B0, B1V, B2V, BR, BC", "dispo": true },
+        { "id": "T6", "titre": "Mesures et contrôles", "objectif": "Utiliser multimètre, VAT, pince ampèremétrique", "dispo": true }
       ]
     },
     {

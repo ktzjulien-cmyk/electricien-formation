@@ -250,3 +250,120 @@ window.ACTIVITES.interrupteur3d = el => {
   el.innerHTML = '<p class="aide">Chargement de la vue 3D…</p>';
   import('./activite3d.js').then(m => m.interrupteur(el)).catch(() => { el.innerHTML = '<p>La vue 3D ne peut pas s\'afficher sur cet appareil.</p>'; });
 };
+
+// ---------------------------------------------------------------------------
+// Symboles normalisés (NF EN 60617), dessinés en SVG, réutilisables partout.
+// ---------------------------------------------------------------------------
+const S = (corps, vb = '0 0 80 60') => `<svg viewBox="${vb}" class="symbole" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">${corps}</svg>`;
+window.SYMBOLES = {
+  interrupteur: S('<path d="M5 40H25L52 22M55 40H75"/><circle cx="25" cy="40" r="2.5" fill="currentColor"/>'),
+  vaetvient: S('<path d="M5 35H25L52 20M55 20H75M55 50H75"/><circle cx="25" cy="35" r="2.5" fill="currentColor"/>'),
+  poussoir: S('<path d="M5 42H25M55 42H75M25 32H55M40 32V12M32 12H48"/>'),
+  lampe: S('<circle cx="40" cy="30" r="15"/><path d="M29 19 51 41M51 19 29 41M5 30H25M55 30H75"/>'),
+  prise: S('<path d="M22 40A18 18 0 0 1 58 40M40 40V55M22 40H58"/><path d="M40 22V8"/>'),
+  disjoncteur: S('<path d="M5 40H25L52 22M55 40H75M49 36 57 44M57 36 49 44"/><circle cx="25" cy="40" r="2.5" fill="currentColor"/>'),
+  differentiel: S('<path d="M5 40H25L52 22M55 40H75M49 36 57 44M57 36 49 44"/><ellipse cx="40" cy="52" rx="14" ry="5"/>'),
+  fusible: S('<rect x="22" y="22" width="36" height="16"/><path d="M5 30H75"/>'),
+  terre: S('<path d="M40 5V30M22 30H58M28 39H52M34 48H46"/>'),
+  moteur: S('<circle cx="40" cy="30" r="20"/><text x="40" y="37" text-anchor="middle" font-size="20" stroke="none" fill="currentColor" font-weight="700">M</text><path d="M40 10V2M40 50V58"/>'),
+  bobine: S('<rect x="22" y="15" width="36" height="30"/><path d="M5 30H22M58 30H75"/>'),
+  contact_no: S('<path d="M5 40H25L50 24M55 40H75"/>'),
+  contact_nf: S('<path d="M5 40H25L56 44M55 40H75M55 40V30"/>'),
+  telerupteur: S('<rect x="22" y="15" width="36" height="30"/><path d="M5 30H22M58 30H75M30 22 50 38"/>')
+};
+
+// ---------------------------------------------------------------------------
+// Jeu d'association : on relie chaque élément de gauche à celui de droite.
+// cours : { "type":"activite", "activite":"association", "titre":..., "paires":[{ "g":"texte" ou "symbole:nom", "d":"texte" }] }
+// ---------------------------------------------------------------------------
+window.ACTIVITES.association = (el, opts) => {
+  const paires = opts.paires;
+  const melange = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  const ordreD = melange(paires.map((_, i) => i));
+  let choix = null, liens = {}, verifie = false;
+  const gauche = p => p.g.startsWith('symbole:') ? (window.SYMBOLES[p.g.slice(8)] || p.g) : esc(p.g);
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  const rendu = () => {
+    const nbOk = Object.entries(liens).filter(([g, d]) => +g === d).length;
+    el.innerHTML = `
+      <h3 style="margin:0 0 4px">${esc(opts.titre || 'Associe les paires')}</h3>
+      <p class="aide" style="margin:0 0 10px">Touche un élément à gauche, puis sa réponse à droite.</p>
+      <div class="assoc">
+        <div>${paires.map((p, i) => {
+          const lie = liens[i] !== undefined;
+          const etat = verifie && lie ? (liens[i] === i ? ' bon' : ' faux') : '';
+          return `<button class="g${choix === i ? ' choisi' : ''}${lie ? ' lie' : ''}${etat}" data-g="${i}">${gauche(p)}${lie ? `<span class="num-lien">${ordreD.indexOf(liens[i]) + 1}</span>` : ''}</button>`;
+        }).join('')}</div>
+        <div>${ordreD.map((j, k) => {
+          const pris = Object.values(liens).includes(j);
+          return `<button class="d${pris ? ' lie' : ''}" data-d="${j}"><span class="num-lien">${k + 1}</span>${esc(paires[j].d)}</button>`;
+        }).join('')}</div>
+      </div>
+      <div class="actions">
+        <button class="btn" data-a="verif">Vérifier</button>
+        <button class="btn second" data-a="raz">Recommencer</button>
+      </div>
+      <div class="retour${verifie ? (nbOk === paires.length ? ' ok' : ' ko') : ''}" aria-live="polite">${verifie ? (nbOk === paires.length ? '<b>Tout est juste, bravo !</b>' : `<b>${nbOk} sur ${paires.length} justes.</b> Les erreurs sont en rouge : touche-les pour les refaire.`) : ''}</div>`;
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.g !== undefined) { const i = +b.dataset.g; if (liens[i] !== undefined) delete liens[i]; choix = i; verifie = false; }
+    else if (b.dataset.d !== undefined && choix !== null) {
+      const j = +b.dataset.d;
+      for (const k in liens) if (liens[k] === j) delete liens[k];
+      liens[choix] = j; choix = null; verifie = false;
+    }
+    else if (b.dataset.a === 'verif') verifie = true;
+    else if (b.dataset.a === 'raz') { liens = {}; choix = null; verifie = false; }
+    rendu();
+  });
+  rendu();
+};
+
+// ---------------------------------------------------------------------------
+// Triphasé : trois tensions décalées de 120°, animées, avec mesure U et V.
+// ---------------------------------------------------------------------------
+window.ACTIVITES.triphase = el => {
+  el.innerHTML = `
+    <h3 style="margin:0 0 4px">Les trois phases</h3>
+    <p style="margin:0 0 10px">Chaque phase monte et descend 50 fois par seconde, avec un tiers de tour de décalage. Ici le temps est fortement ralenti pour bien voir.</p>
+    <svg viewBox="0 0 600 240" class="tri" role="img" aria-label="Trois courbes sinusoïdales décalées"></svg>
+    <div class="actions" role="group" aria-label="Choisir la mesure">
+      <button class="btn second" data-m="L1-N" aria-pressed="true">Entre L1 et N</button>
+      <button class="btn second" data-m="L1-L2" aria-pressed="false">Entre L1 et L2</button>
+      <button class="btn second" data-m="pause" aria-pressed="false">Pause</button>
+    </div>
+    <p class="res" style="font-size:20px;font-weight:700" aria-live="polite"></p>`;
+  const svg = el.querySelector('svg'), res = el.querySelector('.res');
+  const coul = ['#8b5a2b', '#222', '#888'];
+  let mesure = 'L1-N', t = 0, pause = false, dernier = performance.now();
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trace = (ph, amp = 58) => {
+    let d = '';
+    for (let x = 0; x <= 600; x += 6) d += `${x ? 'L' : 'M'}${x} ${120 - amp * Math.sin((x / 600) * 4 * Math.PI - t + ph)}`;
+    return d;
+  };
+  const dessiner = () => {
+    const phases = [0, -2 * Math.PI / 3, 2 * Math.PI / 3];
+    let html = `<line x1="0" y1="120" x2="600" y2="120" stroke="currentColor" opacity=".3"/>`;
+    phases.forEach((ph, i) => { html += `<path d="${trace(ph)}" stroke="${coul[i]}" stroke-width="3" fill="none"/>`; });
+    if (mesure === 'L1-L2') html += `<path d="${trace(Math.PI / 6, 100)}" stroke="#f2b705" stroke-width="3" fill="none" stroke-dasharray="8 6"/>`;
+    html += `<text x="8" y="20" font-size="14" fill="${coul[0]}" font-weight="700">L1 marron</text><text x="110" y="20" font-size="14" fill="currentColor" font-weight="700">L2 noir</text><text x="200" y="20" font-size="14" fill="${coul[2]}" font-weight="700">L3 gris</text>`;
+    svg.innerHTML = html;
+    res.textContent = mesure === 'L1-N' ? 'Entre une phase et le neutre : 230 V (tension simple, V).' : 'Entre deux phases : 400 V (tension composée, U = V × √3). Courbe jaune en pointillé.';
+  };
+  el.querySelector('.actions').addEventListener('click', e => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    if (b.dataset.m === 'pause') { pause = !pause; b.textContent = pause ? 'Reprendre' : 'Pause'; b.setAttribute('aria-pressed', pause); }
+    else { mesure = b.dataset.m; el.querySelectorAll('[data-m^="L"]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+    dessiner();
+  });
+  const boucle = now => {
+    if (!el.isConnected) return;
+    if (!pause && !reduit) t += (now - dernier) / 1000 * 2;
+    dernier = now; dessiner();
+    requestAnimationFrame(boucle);
+  };
+  dessiner();
+  requestAnimationFrame(boucle);
+};
