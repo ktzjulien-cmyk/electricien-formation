@@ -1,0 +1,57 @@
+{
+  "id": "T7",
+  "titre": "Le transformateur",
+  "cours": [
+    { "type": "titre", "texte": "À quoi ça sert ?" },
+    { "type": "texte", "texte": "Un transformateur change la valeur d'une tension alternative sans pièce en mouvement. Il est partout : le poste de quartier qui passe de 20 000 V à 400 V, le transfo de commande qui fournit le 24 V de l'armoire, le bloc de la sonnette en 8 ou 12 V." },
+    { "type": "titre", "texte": "Comment il marche" },
+    { "type": "texte", "texte": "Deux bobinages de fil de cuivre sont enroulés sur le même noyau en tôles d'acier. Le courant alternatif dans le primaire crée un champ magnétique qui varie sans cesse. Ce champ traverse le secondaire et y fait naître une tension. Les deux bobinages ne se touchent pas : il n'y a aucun lien électrique entre eux, seulement magnétique." },
+    { "type": "formule", "texte": "U2 ÷ U1 = N2 ÷ N1 = m" },
+    { "type": "texte", "texte": "m est le rapport de transformation. Moins de spires au secondaire : la tension baisse (abaisseur). Plus de spires : elle monte (élévateur). Le courant fait l'inverse : quand la tension baisse, le courant monte dans le même rapport, car la puissance reste à peu près la même des deux côtés." },
+    { "type": "activite", "activite": "transfo" },
+    { "type": "astuce", "texte": "Un transformateur ne marche qu'en alternatif. En continu, le champ ne varie pas : rien ne sort au secondaire et le primaire, qui n'a plus que la résistance de son fil, chauffe et grille." },
+    { "type": "titre", "texte": "La plaque signalétique" },
+    { "type": "liste", "items": [
+      "Puissance apparente S en VA ou kVA : c'est la limite d'échauffement du transfo, ce n'est pas des watts.",
+      "Tensions primaire et secondaire, par exemple 230-400 V / 24 V.",
+      "Fréquence : 50 Hz en France.",
+      "Pour un transfo triphasé : le couplage, par exemple Dyn11 (primaire en triangle, secondaire en étoile avec neutre sorti).",
+      "Ucc en % (tension de court-circuit) : plus elle est faible, plus le courant de court-circuit au secondaire est fort.",
+      "Le symbole de la norme : transfo de sécurité, d'isolement ou de commande."
+    ] },
+    { "type": "formule", "texte": "Monophasé : I = S ÷ U · Triphasé : I = S ÷ (√3 × U)" },
+    { "type": "texte", "texte": "Exemple : un transfo de commande de 250 VA en 24 V peut fournir 250 ÷ 24 ≈ 10 A au secondaire. Sous 400 V au primaire, il n'absorbe que 250 ÷ 400 ≈ 0,6 A. Un transfo de poste de 630 kVA en 400 V délivre 630 000 ÷ (1,73 × 400) ≈ 910 A." },
+    { "type": "titre", "texte": "Ceux que tu croiseras sur le terrain" },
+    { "type": "activite", "activite": "association", "titre": "Associe chaque transformateur à son usage", "paires": [
+      { "g": "400 V vers 24 V dans l'armoire, pour les bobines et les voyants", "d": "Transfo de commande" },
+      { "g": "Spot 12 V dans le volume 0 de la salle de bain", "d": "Transfo de sécurité (TBTS)" },
+      { "g": "230 V vers 230 V pour séparer un appareil du réseau", "d": "Transfo d'isolement" },
+      { "g": "20 000 V vers 400 V à l'entrée de l'usine", "d": "Poste HTA/BT" },
+      { "g": "Un seul bobinage avec une prise intermédiaire, pas de séparation", "d": "Autotransformateur" }
+    ] },
+    { "type": "liste", "items": [
+      "TBTS (très basse tension de sécurité) : 50 V alternatif au plus, avec un transfo de sécurité. Dans le volume 0 de la salle de bain, c'est 12 V alternatif au plus, transfo placé hors des volumes 0 à 2.",
+      "Transfo de commande : il alimente les circuits de commande en 24, 48 ou 110 V. On relie souvent une borne du secondaire à la terre : un défaut d'isolement fait alors disjoncter au lieu de mettre une bobine en marche toute seule.",
+      "Transformateur de courant (TC) : il réduit un gros courant (par exemple 400 A) à 5 A pour un ampèremètre ou un compteur."
+    ] },
+    { "type": "astuce", "texte": "Danger : on n'ouvre jamais le secondaire d'un transformateur de courant quand le câble principal est en charge. La tension au secondaire monte très haut et peut électriser ou détruire le TC. On court-circuite ses bornes avant de débrancher l'appareil de mesure." },
+    { "type": "titre", "texte": "Protection et erreurs à éviter" },
+    { "type": "liste", "items": [
+      "À la mise sous tension, un transfo absorbe une forte pointe de courant pendant un instant. Au primaire on met donc un fusible ou un disjoncteur prévu pour (par exemple fusible aM ou disjoncteur courbe D), choisi avec la notice du fabricant.",
+      "On protège aussi le secondaire contre les surcharges et les courts-circuits.",
+      "Ne pas inverser primaire et secondaire : un 230/24 V branché à l'envers sort une tension dangereuse.",
+      "Respecter la puissance : la somme des appels de bobines et des voyants doit rester sous les VA de la plaque.",
+      "Laisser de l'air autour : les pertes (fer et cuivre) se transforment en chaleur."
+    ] }
+  ],
+  "quiz": [
+    { "question": "Un transfo a 460 spires au primaire et 48 au secondaire, sous 230 V. Quelle tension au secondaire ?", "choix": ["12 V", "24 V", "48 V", "2 200 V"], "bonne": 1, "explication": "U2 = 230 × 48 ÷ 460 = 24 V." },
+    { "question": "Que se passe-t-il si on branche un transfo sur du courant continu ?", "choix": ["Il donne du continu au secondaire", "Rien au secondaire et le primaire chauffe", "Il double la tension", "Il marche normalement"], "bonne": 1, "explication": "Sans variation du champ magnétique, pas de tension induite. Le primaire n'a plus que la résistance de son fil." },
+    { "question": "Sur la plaque, 160 VA veut dire…", "choix": ["La puissance apparente que le transfo peut fournir", "Sa consommation à vide", "Sa puissance en watts au primaire", "Son courant maximal"], "bonne": 0, "explication": "Les VA fixent la limite d'échauffement du transfo." },
+    { "question": "Quel courant peut donner un transfo de 240 VA en 24 V ?", "choix": ["1 A", "5 A", "10 A", "24 A"], "bonne": 2, "explication": "I = S ÷ U = 240 ÷ 24 = 10 A." },
+    { "question": "Quelle tension au plus pour un appareil dans le volume 0 de la salle de bain ?", "choix": ["12 V alternatif TBTS", "24 V", "50 V", "230 V avec différentiel 30 mA"], "bonne": 0, "explication": "Volume 0 : TBTS 12 V alternatif au plus, transfo installé hors des volumes 0 à 2." },
+    { "question": "Pourquoi relie-t-on une borne du secondaire d'un transfo de commande à la terre ?", "choix": ["Pour économiser un fil", "Pour qu'un défaut fasse disjoncter au lieu d'actionner une bobine", "Pour augmenter la tension", "C'est interdit"], "bonne": 1, "explication": "Un défaut à la masse devient un court-circuit franc : la protection coupe, rien ne démarre seul." },
+    { "question": "Que faut-il faire avant de débrancher l'ampèremètre relié à un transformateur de courant en charge ?", "choix": ["Rien", "Court-circuiter les bornes du secondaire du TC", "Ouvrir le secondaire", "Mettre un fusible"], "bonne": 1, "explication": "Un secondaire de TC ouvert en charge produit une tension très élevée." },
+    { "question": "Quel transfo n'offre aucune séparation entre l'entrée et la sortie ?", "choix": ["Transfo d'isolement", "Transfo de sécurité", "Autotransformateur", "Transfo de commande"], "bonne": 2, "explication": "Il n'a qu'un seul bobinage : l'entrée et la sortie sont reliées électriquement." }
+  ]
+}

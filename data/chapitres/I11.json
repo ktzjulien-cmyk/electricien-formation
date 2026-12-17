@@ -1,0 +1,69 @@
+{
+  "id": "I11",
+  "titre": "Les calculs du bureau d'études",
+  "cours": [
+    { "type": "titre", "texte": "Ce que fait le bureau d'études" },
+    { "type": "texte", "texte": "Avant qu'on tire le premier câble, le bureau d'études calcule l'installation : quelle puissance l'usine va demander, quel transformateur choisir, quelle section de câble pour chaque départ, quel disjoncteur, et si tout coupera bien en cas de défaut. Ces calculs suivent la norme NF C 15-100 et se font souvent avec un logiciel (par exemple Caneco, Ecodial de Schneider ou XL Pro de Legrand). Comprendre la méthode t'aide à lire leurs notes de calcul et à repérer une erreur." },
+    { "type": "liste", "items": [
+      "1. Bilan de puissance : combien l'installation consomme vraiment.",
+      "2. Choix de la source : transformateur, abonnement, groupe électrogène.",
+      "3. Pour chaque câble : courant d'emploi, protection, section, chute de tension.",
+      "4. Courants de court-circuit : pouvoir de coupure et sélectivité des disjoncteurs.",
+      "5. Compensation de l'énergie réactive si le cos φ est trop bas."
+    ] },
+    { "type": "titre", "texte": "1. Le bilan de puissance" },
+    { "type": "texte", "texte": "On n'additionne pas simplement les plaques des machines : une machine ne tourne pas toujours à fond, et toutes ne tournent pas en même temps. On applique deux coefficients." },
+    { "type": "liste", "items": [
+      "Ku, coefficient d'utilisation : un moteur de 15 kW ne donne souvent que 75 % de sa puissance. Ku = 0,75.",
+      "Ks, coefficient de simultanéité : sur un groupe de machines, toutes ne marchent pas ensemble. Ks est souvent entre 0,6 et 0,9 selon le nombre de départs.",
+      "On passe ensuite en puissance apparente : S = P ÷ cos φ, et on garde une réserve pour les extensions."
+    ] },
+    { "type": "activite", "activite": "bilan" },
+    { "type": "titre", "texte": "2. Les trois puissances" },
+    { "type": "formule", "texte": "P = S × cos φ · S = √3 × U × I (triphasé)" },
+    { "type": "liste", "items": [
+      "P, puissance active en W : celle qui fait le travail (tourner, chauffer, éclairer).",
+      "Q, puissance réactive en var : celle qui sert à magnétiser les moteurs et transfos. Elle ne fait aucun travail mais circule dans les câbles.",
+      "S, puissance apparente en VA : celle que doivent supporter les câbles et le transformateur.",
+      "cos φ = P ÷ S. Plus il est proche de 1, moins on fait circuler de courant pour rien."
+    ] },
+    { "type": "astuce", "texte": "Des moteurs peu chargés font baisser le cos φ. On le remonte avec des batteries de condensateurs au TGBT. Au-delà d'un certain seuil, le fournisseur d'électricité facture l'énergie réactive : la compensation se rembourse vite." },
+    { "type": "titre", "texte": "3. Dimensionner un câble" },
+    { "type": "formule", "texte": "Ib ≤ In ≤ Iz" },
+    { "type": "liste", "items": [
+      "Ib, courant d'emploi : ce que la charge demande. Triphasé : Ib = P ÷ (√3 × U × cos φ). Monophasé : Ib = P ÷ (U × cos φ).",
+      "In, calibre du disjoncteur : le calibre normalisé juste au-dessus de Ib.",
+      "Iz, courant admissible du câble : il dépend de la section, de l'isolant et du mode de pose (goulotte, chemin de câbles, enterré, nombre de câbles serrés, température). On le lit dans les tableaux de la norme ou du fabricant."
+    ] },
+    { "type": "texte", "texte": "Ensuite on vérifie la chute de tension : plus le câble est long et fin, plus la tension baisse au bout. Un moteur sous-alimenté chauffe et démarre mal." },
+    { "type": "formule", "texte": "ΔU ≈ b × (ρ × L ÷ S × cos φ + λ × L × sin φ) × Ib" },
+    { "type": "liste", "items": [
+      "b = 2 en monophasé (aller et retour), √3 en triphasé pour la chute entre phases.",
+      "ρ = 0,0225 Ω·mm²/m pour le cuivre en service (0,036 pour l'aluminium).",
+      "λ = 0,08 mΩ/m, la réactance du câble, qui compte surtout pour les grosses sections.",
+      "Limites NF C 15-100 : alimenté par le réseau public, 3 % en éclairage et 5 % pour les autres usages ; alimenté par le transformateur de l'usine, 6 % et 8 %."
+    ] },
+    { "type": "activite", "activite": "calculcable" },
+    { "type": "titre", "texte": "4. Courts-circuits et sélectivité" },
+    { "type": "texte", "texte": "Près du transformateur, un court-circuit peut atteindre des dizaines de milliers d'ampères. On calcule ce courant (Icc) à chaque tableau. Chaque disjoncteur doit avoir un pouvoir de coupure (PdC) au moins égal à l'Icc là où il est posé, sinon il peut exploser au lieu de couper." },
+    { "type": "formule", "texte": "Icc au secondaire du transfo ≈ In × 100 ÷ Ucc %" },
+    { "type": "texte", "texte": "Exemple : un transfo de 630 kVA (In ≈ 910 A) avec Ucc = 4 % donne environ 910 × 100 ÷ 4 ≈ 23 000 A aux bornes. Plus loin, la longueur des câbles fait baisser l'Icc." },
+    { "type": "liste", "items": [
+      "Il faut aussi que le courant de court-circuit au bout du câble reste assez fort pour déclencher le disjoncteur à temps : c'est la vérification de la longueur maximale protégée.",
+      "La sélectivité : en cas de défaut sur une machine, seul le disjoncteur de cette machine doit couper, pas celui du tableau général. Les fabricants donnent des tableaux de sélectivité entre leurs appareils."
+    ] },
+    { "type": "titre", "texte": "Exemple complet" },
+    { "type": "texte", "texte": "Un compresseur de 22 kW, 400 V, cos φ 0,85, à 80 m du TGBT de l'usine. Ib = 22 000 ÷ (1,73 × 400 × 0,85) ≈ 37 A. Calibre In = 40 A. En 10 mm² cuivre, la chute vaut environ 1,73 × (0,0225 × 80 ÷ 10 × 0,85 + 0,00008 × 80 × 0,53) × 37 ≈ 10 V, soit 2,5 % : c'est bon (limite 8 %). Il reste à vérifier dans le tableau du mode de pose que le 10 mm² supporte bien 40 A." },
+    { "type": "astuce", "texte": "Le rôle de l'électricien : relever les vraies longueurs et le vrai mode de pose sur le terrain. Si le câble passe ailleurs que prévu ou à côté de dix autres, le calcul du bureau d'études n'est plus bon : signale-le." }
+  ],
+  "quiz": [
+    { "question": "Un moteur de 11 kW, 400 V triphasé, cos φ 0,85. Quel est à peu près son courant d'emploi ?", "choix": ["11 A", "19 A", "27 A", "48 A"], "bonne": 1, "explication": "Ib = 11 000 ÷ (1,73 × 400 × 0,85) ≈ 18,7 A." },
+    { "question": "Quelle règle doit respecter le trio courant d'emploi, calibre, courant admissible du câble ?", "choix": ["In ≤ Ib ≤ Iz", "Ib ≤ In ≤ Iz", "Iz ≤ In ≤ Ib", "Ib = In = Iz"], "bonne": 1, "explication": "Le calibre est au-dessus du besoin et en dessous de ce que le câble supporte." },
+    { "question": "À quoi sert le coefficient de simultanéité Ks ?", "choix": ["À tenir compte que toutes les machines ne tournent pas en même temps", "À corriger la température", "À calculer la chute de tension", "À choisir la courbe du disjoncteur"], "bonne": 0, "explication": "Il réduit la somme des puissances au besoin réel du groupe." },
+    { "question": "Installation alimentée par le transformateur de l'usine : quelle chute de tension au plus pour un moteur ?", "choix": ["3 %", "5 %", "8 %", "15 %"], "bonne": 2, "explication": "Poste privé : 6 % en éclairage, 8 % pour les autres usages." },
+    { "question": "Le câble est trop long et la chute de tension dépasse la limite. Que fait-on ?", "choix": ["On met un disjoncteur plus gros", "On augmente la section", "On baisse le cos φ", "On ne fait rien"], "bonne": 1, "explication": "Une section plus grosse réduit la résistance du câble, donc la chute." },
+    { "question": "Le pouvoir de coupure d'un disjoncteur doit être…", "choix": ["Égal à son calibre", "Au moins égal au courant de court-circuit à l'endroit où il est posé", "Inférieur au courant d'emploi", "Toujours de 6 kA"], "bonne": 1, "explication": "Sinon il ne peut pas couper le court-circuit sans dommage." },
+    { "question": "Quel est l'intérêt de remonter le cos φ avec des condensateurs ?", "choix": ["Moins de courant pour la même puissance utile", "Plus de puissance active", "Une tension plus haute", "Supprimer les disjoncteurs"], "bonne": 0, "explication": "S baisse, donc le courant, l'échauffement des câbles et la facture d'énergie réactive." },
+    { "question": "Qu'est-ce que la sélectivité ?", "choix": ["Choisir le moins cher", "Seul le disjoncteur juste au-dessus du défaut coupe", "Tout coupe en même temps", "Un réglage du différentiel"], "bonne": 1, "explication": "Le reste de l'usine continue de tourner." }
+  ]
+}

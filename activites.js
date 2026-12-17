@@ -687,3 +687,159 @@ window.ACTIVITES.tableau = el => {
   el.addEventListener('keydown', e => { const r = e.target.closest('[data-r]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
   rendu();
 };
+
+// ---------------------------------------------------------------------------
+// Transformateur : on règle les spires et la charge, on lit U2, I1, I2 et S.
+// ---------------------------------------------------------------------------
+window.ACTIVITES.transfo = el => {
+  const SN = 250; // puissance nominale du transfo simulé, en VA
+  el.innerHTML = `
+    <div class="ohm transfo">
+      <div>
+        <label for="tr-u1">Tension au primaire U1 :</label>
+        <select id="tr-u1"><option value="230">230 V</option><option value="400">400 V</option></select>
+        <label for="tr-n1">Spires au primaire N1 : <span id="tr-n1v"></span></label>
+        <input id="tr-n1" type="range" min="100" max="1000" step="10" value="460">
+        <label for="tr-n2">Spires au secondaire N2 : <span id="tr-n2v"></span></label>
+        <input id="tr-n2" type="range" min="10" max="1000" step="2" value="48">
+        <label for="tr-i2">Courant demandé par la charge I2 : <span id="tr-i2v"></span> A</label>
+        <input id="tr-i2" type="range" min="0" max="20" step="0.5" value="5">
+        <div class="res" id="tr-res"></div>
+        <p id="tr-msg" aria-live="polite"></p>
+      </div>
+      <svg viewBox="0 0 240 170" role="img" aria-label="Transformateur avec deux bobinages sur un noyau">
+        <rect x="70" y="20" width="100" height="130" rx="6" fill="none" stroke="#8a94a6" stroke-width="14"/>
+        <g id="tr-b1"></g><g id="tr-b2"></g>
+        <path d="M8 45H63M8 125H63M177 45H232M177 125H232" stroke="currentColor" stroke-width="3"/>
+        <text x="30" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">U1</text>
+        <text x="210" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" id="tr-u2t">U2</text>
+        <text x="120" y="166" text-anchor="middle" font-size="10" fill="currentColor">noyau en tôles d'acier</text>
+      </svg>
+    </div>`;
+  const q = s => el.querySelector(s);
+  const fmt = (n, d) => n.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const spires = (x, n) => {
+    const k = Math.max(2, Math.min(14, Math.round(n / 60)));
+    const pas = 100 / k;
+    return Array.from({ length: k }, (_, j) =>
+      `<ellipse cx="${x}" cy="${35 + pas * (j + .5)}" rx="15" ry="${Math.min(5, pas / 2.2)}" fill="none" stroke="#c46a1b" stroke-width="3"/>`).join('');
+  };
+  const maj = () => {
+    const U1 = +q('#tr-u1').value, N1 = +q('#tr-n1').value, N2 = +q('#tr-n2').value, I2 = +q('#tr-i2').value;
+    const m = N2 / N1, U2 = U1 * m, I1 = I2 * m, S = U2 * I2;
+    q('#tr-n1v').textContent = N1; q('#tr-n2v').textContent = N2; q('#tr-i2v').textContent = fmt(I2, 1);
+    q('#tr-b1').innerHTML = spires(70, N1); q('#tr-b2').innerHTML = spires(170, N2);
+    q('#tr-res').innerHTML = `U2 = ${fmt(U2, 1)} V · m = ${fmt(m, 3)}<br>I1 = ${fmt(I1, 2)} A · S = ${fmt(S, 0)} VA sur ${SN} VA`;
+    let msg = U2 < U1 ? 'Abaisseur : moins de spires au secondaire, la tension baisse et le courant monte.' :
+      U2 > U1 ? 'Élévateur : plus de spires au secondaire, la tension monte et le courant baisse.' : 'Rapport 1 : la tension ne change pas (transformateur d\'isolement).';
+    if (S > SN) msg += ` ⚠ ${fmt(S, 0)} VA demandés pour un transfo de ${SN} VA : il chauffe, sa protection doit couper.`;
+    if (U2 > 50) msg += ' Au-dessus de 50 V, ce n\'est plus de la très basse tension.';
+    q('#tr-msg').textContent = msg;
+    q('#tr-msg').className = S > SN ? 'ko' : '';
+  };
+  el.querySelectorAll('input,select').forEach(x => x.addEventListener('input', maj));
+  maj();
+};
+
+// ---------------------------------------------------------------------------
+// Calcul du bureau d'études : courant d'emploi, calibre, chute de tension.
+// ---------------------------------------------------------------------------
+window.ACTIVITES.calculcable = el => {
+  const SECTIONS = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120];
+  const CALIBRES = [2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250];
+  el.innerHTML = `
+    <div class="calc">
+      <div class="calc-champs">
+        <label>Réseau <select id="cc-res"><option value="mono">Monophasé 230 V</option><option value="tri" selected>Triphasé 400 V</option></select></label>
+        <label>Puissance active P (kW) <input id="cc-p" type="number" min="0.1" step="0.1" value="15"></label>
+        <label>Facteur de puissance cos φ <input id="cc-cos" type="number" min="0.5" max="1" step="0.01" value="0.85"></label>
+        <label>Longueur du câble (m) <input id="cc-l" type="number" min="1" step="1" value="80"></label>
+        <label>Section en cuivre (mm²) <select id="cc-s">${SECTIONS.map(s => `<option ${s === 6 ? 'selected' : ''}>${String(s).replace('.', ',')}</option>`).join('')}</select></label>
+        <label>Alimentation <select id="cc-ali"><option value="pub">Réseau public basse tension</option><option value="priv" selected>Transformateur de l'usine</option></select></label>
+        <label>Usage <select id="cc-us"><option value="ecl">Éclairage</option><option value="aut" selected>Autres usages (moteurs, prises…)</option></select></label>
+      </div>
+      <div class="calc-sortie" id="cc-out" aria-live="polite"></div>
+    </div>`;
+  const q = s => el.querySelector(s);
+  const fmt = (n, d) => n.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const maj = () => {
+    const tri = q('#cc-res').value === 'tri', U = tri ? 400 : 230;
+    const P = Math.max(0, +q('#cc-p').value) * 1000, cos = Math.min(1, Math.max(0.5, +q('#cc-cos').value));
+    const L = Math.max(0, +q('#cc-l').value), S = parseFloat(q('#cc-s').value.replace(',', '.'));
+    const sin = Math.sqrt(1 - cos * cos);
+    const Ib = tri ? P / (Math.sqrt(3) * U * cos) : P / (U * cos);
+    const In = CALIBRES.find(c => c >= Ib);
+    const b = tri ? Math.sqrt(3) : 2; // √3 en triphasé (chute entre phases), 2 en monophasé (aller + retour)
+    const dU = b * (0.0225 * L / S * cos + 0.00008 * L * sin) * Ib;
+    const pct = dU / U * 100;
+    const lim = { pub: { ecl: 3, aut: 5 }, priv: { ecl: 6, aut: 8 } }[q('#cc-ali').value][q('#cc-us').value];
+    const ok = pct <= lim;
+    let mieux = '';
+    if (!ok) {
+      const s2 = SECTIONS.find(s => b * (0.0225 * L / s * cos + 0.00008 * L * sin) * Ib / U * 100 <= lim);
+      mieux = s2 ? ` Il faudrait au moins ${String(s2).replace('.', ',')} mm².` : ' Même 120 mm² ne suffit pas : rapproche le tableau ou passe en plusieurs câbles.';
+    }
+    q('#cc-out').innerHTML = `
+      <div><span>Puissance apparente</span><b>${fmt(P / cos / 1000, 1)} kVA</b></div>
+      <div><span>Courant d'emploi Ib</span><b>${fmt(Ib, 1)} A</b></div>
+      <div><span>Calibre de protection In (In ≥ Ib)</span><b>${In ? In + ' A' : 'plus de 250 A'}</b></div>
+      <div><span>Chute de tension</span><b>${fmt(dU, 1)} V soit ${fmt(pct, 2)} %</b></div>
+      <p class="${ok ? 'ok' : 'ko'}">${ok ? '✔' : '✘'} Limite pour ce cas : ${lim} %. ${ok ? 'La section convient pour la chute de tension.' : 'Chute de tension trop forte.' + mieux}</p>
+      <p class="petit">Il reste à vérifier que le câble supporte le calibre (In ≤ Iz) avec le tableau du mode de pose, et que le disjoncteur coupe le court-circuit (pouvoir de coupure).</p>`;
+  };
+  el.querySelectorAll('input,select').forEach(x => x.addEventListener('input', maj));
+  maj();
+};
+
+// Bilan de puissance : on coche les machines, on applique Ku et Ks, on choisit le transfo.
+window.ACTIVITES.bilan = el => {
+  const MACH = [
+    { nom: 'Compresseur', kw: 22, ku: 0.8 },
+    { nom: 'Tour numérique', kw: 15, ku: 0.75 },
+    { nom: 'Fraiseuse', kw: 11, ku: 0.75 },
+    { nom: 'Pont roulant', kw: 18, ku: 0.6 },
+    { nom: 'Postes de soudure (×3)', kw: 30, ku: 0.5 },
+    { nom: 'Éclairage atelier', kw: 8, ku: 1 },
+    { nom: 'Chauffage bureaux', kw: 12, ku: 1 },
+    { nom: 'Prises et informatique', kw: 10, ku: 0.5 }
+  ];
+  const TRANSFOS = [100, 160, 250, 400, 630, 800, 1000];
+  el.innerHTML = `
+    <div class="calc">
+      <div>
+        <table class="bilan"><thead><tr><th></th><th>Machine</th><th>kW</th><th>Ku</th><th>kW utilisés</th></tr></thead>
+        <tbody>${MACH.map((m, i) => `<tr><td><input type="checkbox" id="bi-${i}" checked aria-label="${m.nom}"></td><td>${m.nom}</td><td>${m.kw}</td><td>${String(m.ku).replace('.', ',')}</td><td id="bi-u${i}"></td></tr>`).join('')}</tbody></table>
+        <label for="bi-ks">Coefficient de simultanéité Ks : <span id="bi-ksv"></span></label>
+        <input id="bi-ks" type="range" min="0.5" max="1" step="0.05" value="0.8">
+        <label for="bi-cos">cos φ moyen de l'atelier : <span id="bi-cosv"></span></label>
+        <input id="bi-cos" type="range" min="0.6" max="1" step="0.01" value="0.8">
+      </div>
+      <div class="calc-sortie" id="bi-out" aria-live="polite"></div>
+    </div>`;
+  const q = s => el.querySelector(s);
+  const fmt = (n, d) => n.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const maj = () => {
+    let inst = 0, util = 0;
+    MACH.forEach((m, i) => {
+      const on = q('#bi-' + i).checked;
+      q('#bi-u' + i).textContent = on ? fmt(m.kw * m.ku, 1) : '–';
+      if (on) { inst += m.kw; util += m.kw * m.ku; }
+    });
+    const ks = +q('#bi-ks').value, cos = +q('#bi-cos').value;
+    q('#bi-ksv').textContent = fmt(ks, 2); q('#bi-cosv').textContent = fmt(cos, 2);
+    const P = util * ks, S = P / cos, I = S * 1000 / (Math.sqrt(3) * 400);
+    const avecMarge = S * 1.2;
+    const T = TRANSFOS.find(t => t >= avecMarge);
+    q('#bi-out').innerHTML = `
+      <div><span>Puissance installée</span><b>${fmt(inst, 0)} kW</b></div>
+      <div><span>Après Ku (utilisation)</span><b>${fmt(util, 1)} kW</b></div>
+      <div><span>Après Ks (simultanéité)</span><b>${fmt(P, 1)} kW</b></div>
+      <div><span>Puissance apparente S = P ÷ cos φ</span><b>${fmt(S, 1)} kVA</b></div>
+      <div><span>Courant en tête (400 V)</span><b>${fmt(I, 0)} A</b></div>
+      <div><span>Avec 20 % de réserve</span><b>${fmt(avecMarge, 0)} kVA</b></div>
+      <p class="ok">Transformateur conseillé : ${T ? T + ' kVA' : 'plus de 1 000 kVA'}</p>
+      <p class="petit">Monte le cos φ (compensation) : la puissance apparente et le courant baissent pour la même puissance utile.</p>`;
+  };
+  el.querySelectorAll('input').forEach(x => x.addEventListener('input', maj));
+  maj();
+};
